@@ -4,8 +4,6 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ana Márquez · Estética & Bienestar en Utiel</title>
 <link rel="icon" href="logo-ana-marquez.jpeg">
-<link rel="canonical" href="https://anamarquez.space/">
-<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Estética Ana Márquez"><meta property="og:title" content="Ana Márquez · Estética & Bienestar en Utiel"><meta property="og:description" content="Te atiende personalmente Ana, la dueña. Faciales, láser, cejas y pestañas y depilación en Utiel."><meta property="og:url" content="https://anamarquez.space/"><meta property="og:image" content="https://anamarquez.space/ana-portada.jpg">
 <meta name="description" content="Soy Ana Márquez, dueña y única profesional de Estética Ana Márquez en Utiel. Te atiendo personalmente. Faciales, láser, cejas y pestañas y depilación. Pide tu cita.">
 <style>
 :root{--crema:#F4F1EC;--hueso:#EDE8E0;--salvia:#A8B5A0;--salvia-oscuro:#66755E;--tinta:#1A1A18;--gris:#6B675F;--linea:#D8D0C2}
@@ -274,12 +272,60 @@ footer .logo img{width:86px;height:86px}
 .reco-piel li:last-child{border-bottom:0}
 .reco-piel li span{display:block;color:var(--gris);font-size:12px}
 .resultado-piel .nota{font-size:13px;color:var(--gris);max-width:540px;margin:22px auto 0}
+
+/* Cambios 29-12-2026 pedidos por Alexandra */
+/* 1 · Logo redondo sin bordes blancos: marco que recorta y zoom sobre el círculo verde */
+.logo-marco{display:inline-flex;flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden}
+.logo-marco img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.24)}
+footer .logo-marco{width:86px;height:86px}
+#news .logo-marco{width:92px;height:92px;margin:0 auto 16px;display:flex}
+#news .logo-marco img{margin:0}
+/* 2 · Cabecera: logo y nombre arriba del todo, con más aire */
+header{padding:20px 4vw;gap:28px;flex-wrap:wrap}
+nav{gap:34px;flex-wrap:wrap;justify-content:center}
+.logo{flex:none}
+.logo>span:last-child{white-space:nowrap}
+.logo small{letter-spacing:.3em}
+/* 3 · Secciones separadas y espaciosas, no en la misma línea apretada */
+.categorias{grid-template-columns:repeat(2,1fr);gap:30px;max-width:1180px}
+.categoria{aspect-ratio:4/3}
+@media(max-width:700px){.categorias{grid-template-columns:1fr;gap:22px}.categoria{aspect-ratio:4/3}}
+/* 4 · Sin silueta tipo puerta en «Hola, soy Ana Márquez» */
+.portada .texto:before{content:none;display:none}
+/* 5 · Iconos dorados en vez de foto en corporales y productos; regala con la carta entera */
+.categoria.icono{background:linear-gradient(160deg,#F3EDE3,#E7DCC8);color:var(--tinta);align-items:center;justify-content:center;text-align:center}
+.categoria.icono:after{content:none}
+.categoria.icono div{padding:36px 26px}
+.categoria.icono h3{color:#46523E}
+.categoria.icono p{color:#7C8770}
+.categoria.icono .icono-svg{display:block;margin:0 auto 20px;color:#C6A15B}
+.categoria.regala-card{background:#fffdf8}
+.categoria.regala-card img{object-fit:contain;padding:18px 18px 86px}
+.categoria.regala-card:after{background:linear-gradient(180deg,transparent 62%,rgba(255,253,248,.97) 88%)}
+.categoria.regala-card h3{color:#46523E}
+.categoria.regala-card p{color:#7C8770}
+.icono-seccion{display:flex;align-items:center;justify-content:center;padding:30px 0 8px;color:#C6A15B}
+.portada-productos.icono-banner{background:linear-gradient(160deg,#F3EDE3,#E7DCC8);padding:64px 30px 54px;text-align:center}
+.portada-productos.icono-banner:after{content:none}
+.portada-productos.icono-banner div{position:static;padding:0;color:#46523E}
+.portada-productos.icono-banner h2{color:#46523E}
+.portada-productos.icono-banner p{color:#7C8770}
+.portada-productos.icono-banner .icono-svg{display:block;margin:0 auto 18px;color:#C6A15B}
+/* 7 · Frase antes de reservar */
+.frase-piel{display:block;width:100%;max-width:820px;margin:0 auto 54px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.3;color:#fff;letter-spacing:.02em}
+
+@media(max-width:620px){
+ header{padding:14px 16px;gap:12px}
+ .logo{gap:10px;font-size:21px}
+ .logo-marco{width:50px;height:50px}
+ header .pastilla{padding:11px 18px}
+}
 </style>
 </head>
 <body>
 <div class="top">Te atiende personalmente Ana, la dueña · Utiel</div>
 <header>
-<a class="logo" href="#inicio"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"><span>Ana Márquez<small>Estética &amp; Bienestar</small></span></a>
+<a class="logo" href="#inicio"><span class="logo-marco"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><span>Ana Márquez<small>Estética y bienestar</small></span></a>
 <nav><a href="#piel">Tu piel</a><a href="#faciales">Faciales</a><a href="#corporales">Corporales</a><a href="#productos">Productos</a><a href="#regala">Regala experiencias</a><a href="#cita">Contacto</a></nav>
 <a class="pastilla" href="#cita">Reservar cita</a>
 </header>
@@ -318,16 +364,6 @@ footer .logo img{width:86px;height:86px}
 </section>
 
 
-<section class="revela" style="padding-top:0" data-vista="inicio">
-<div class="centro"><p class="eyebrow">Tratamientos</p><h2>Elige tu momento</h2></div>
-<div class="categorias">
-<a class="categoria" href="#faciales"><img src="facial.jpg" alt="Tratamiento facial en un ambiente mediterráneo"><div><h3>Faciales</h3><p>Desde 50 €</p></div></a>
-<a class="categoria" href="#corporales"><img src="corporal.jpg" alt="Cuidado corporal con calma"><div><h3>Corporales</h3><p>Desde 10 €</p></div></a>
-<a class="categoria" href="#productos"><img src="productos.webp" alt="Productos naturales de cuidado de la piel"><div><h3>Productos</h3><p>Natura Bissé</p></div></a>
-<a class="categoria" href="#regala"><img src="regala.jpg" alt="Tarjeta regalo de bienestar"><div><h3>Regala experiencias</h3><p>Tarjeta regalo</p></div></a>
-</div></section>
-
-
 <!-- Cómo tienes la piel -->
 <section class="piel revela" id="piel" data-vista="inicio piel">
 <div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
@@ -341,6 +377,16 @@ footer .logo img{width:86px;height:86px}
 </div>
 </section>
 
+<section class="revela" style="padding-top:0" data-vista="inicio">
+<div class="centro"><p class="eyebrow">Tratamientos</p><h2>Elige tu momento</h2></div>
+<div class="categorias">
+<a class="categoria" href="#faciales"><img src="facial.jpg" alt="Tratamiento facial en un ambiente mediterráneo"><div><h3>Faciales</h3><p>Desde 50 €</p></div></a>
+<a class="categoria icono" href="#corporales"><div><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg><h3>Corporales</h3><p>Desde 10 €</p></div></a>
+<a class="categoria icono" href="#productos"><div><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M38 34 h20"/><path d="M41 34 v-6 h14 v6"/><path d="M36 40 q0-6 6-6 h12 q6 0 6 6 v28 q0 6-6 6 h-12 q-6 0-6-6Z"/><path d="M42 62 C48 54 54 48 60 44"/><path d="M48 55 q-8-1-11-9 q8 0 11 9Z"/><path d="M55 49 q-7-3-8-11 q7 2 8 11Z"/></svg><h3>Productos</h3><p>Natura Bissé</p></div></a>
+<a class="categoria regala-card" href="#regala"><img src="regala.jpg" alt="Tarjeta regalo de bienestar"><div><h3>Regala experiencias</h3><p>Tarjeta regalo</p></div></a>
+</div></section>
+
+
 <!-- 3 · Servicios desplegables -->
 <section id="servicios" class="revela" data-vista="faciales corporales">
 <div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
@@ -349,10 +395,10 @@ footer .logo img{width:86px;height:86px}
 <a class="volver" href="#inicio">← Volver al inicio</a><p class="eyebrow">Servicios</p><h2 id="titulo-servicios">Tratamientos y precios</h2>
 <p>Toca cada servicio para desplegarlo. Todos los precios incluyen IVA.</p></div>
 <div class="desplegables">
-<details open id="faciales" data-vista="faciales"><summary><h3>Faciales</h3><span class="desde">Desde 50 €</span><span class="mas">+</span></summary><div class="detalle"><img class="foto-seccion foto-faciales-pequena" src="facial.jpg" alt="Tratamiento facial" style="height:210px;object-fit:contain;background:var(--hueso)">Higiene profunda, Indiba, vitamina C, Dermapen y experiencias para devolver luminosidad a tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Cuidado facial base &amp; avanzado</p><ul><li><span>Higiene facial</span><span>50 €</span></li><li><span>Higiene facial + Indiba</span><span>65 €</span></li><li><span>Tratamiento con Dermapen</span><span>80 €</span></li><li><span>Bono de 4 sesiones Dermapen</span><span>280 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Tratamientos personalizados</p><ul><li><span>Efecto GLOW · 45 min</span><span>55 €</span></li><li><span>Oxígeno</span><span>70 €</span></li><li><span>Vitamina C</span><span>75 €</span></li><li><span>Colágeno</span><span>80 €</span></li><li><span>Pack boda · 4 sesiones</span><span>250 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20un%20facial">→ Pedir cita</a></div></details>
-<details open id="corporales" data-vista="corporales"><summary><h3>Corporales · Láser &amp; Fotorejuvenecimiento</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><img class="foto-seccion" src="corporal.jpg" alt="Cuidado corporal">Tecnología avanzada integrada con calma y respeto por tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Fotorejuvenecimiento facial</p><ul><li><span>Sesión de fotorejuvenecimiento facial</span><span>80 €</span></li><li><span>Bono de 4 sesiones · con un tratamiento GLOW de regalo</span><span>Consultar</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona mini · 10 € por zona</p><ul><li><span>Línea alba</span><span>10 €</span></li><li><span>Areolas</span><span>10 €</span></li><li><span>Mentón</span><span>10 €</span></li><li><span>Nuca</span><span>10 €</span></li><li><span>Manos</span><span>10 €</span></li><li><span>Pies</span><span>10 €</span></li><li><span>Entrecejo</span><span>10 €</span></li><li><span>Patillas</span><span>10 €</span></li><li><span>Cuello</span><span>10 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona pequeña</p><ul><li><span>Perianal</span><span>15 €</span></li><li><span>Axilas</span><span>20 €</span></li><li><span>Ingles</span><span>30 €</span></li><li><span>Abdomen + pecho</span><span>30 €</span></li><li><span>Glúteos</span><span>30 €</span></li><li><span>Hombros + zona lumbar</span><span>30 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20l%C3%A1ser">→ Pedir cita</a></div></details>
-<details data-vista="faciales"><summary><h3>Mirada · Cejas y pestañas</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><img class="foto-seccion" src="facial.jpg" alt="Cuidado de la mirada" style="object-position:center 20%">Diseño, laminado de cejas y lifting de pestañas para realzar tu expresión.<ul><li><span>Diseño de cejas</span><span>15 €</span></li><li><span>Depilación de cejas + labio</span><span>10 €</span></li><li><span>Tinte de cejas</span><span>15 €</span></li><li><span>Laminado de cejas</span><span>30 €</span></li><li><span>Laminado + diseño / depilación</span><span>35 €</span></li><li><span>Laminado + diseño + tinte</span><span>40 €</span></li><li><span>Tinte de pestañas</span><span>15 €</span></li><li><span>Lifting de pestañas</span><span>39 €</span></li><li><span>Lifting + tinte de pestañas</span><span>45 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20cejas%20o%20pesta%C3%B1as">→ Pedir cita</a></div></details>
-<details open data-vista="corporales"><summary><h3>Corporales · Depilación con cera</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><img class="foto-seccion" src="corporal.jpg" alt="Depilación con cuidado" style="object-position:center 70%">Cuidado artesanal y suave con cera caliente o tibia, respetuoso con tu piel.<ul><li><span>Piernas enteras + ingles</span><span>30 €</span></li><li><span>1/2 piernas</span><span>15 €</span></li><li><span>Ingles</span><span>15 €</span></li><li><span>Ingles brasileñas</span><span>20 €</span></li><li><span>Brazos</span><span>15 €</span></li><li><span>Axilas</span><span>10 €</span></li><li><span>Zona alba</span><span>10 €</span></li><li><span>Pecho + abdomen</span><span>35 €</span></li><li><span>Pecho</span><span>25 €</span></li><li><span>Espalda completa</span><span>35 €</span></li><li><span>Pecho + espalda</span><span>50 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20depilaci%C3%B3n%20con%20cera">→ Pedir cita</a></div></details>
+<details open id="faciales" data-vista="faciales"><summary><h3>Faciales</h3><span class="desde">Desde 50 €</span><span class="mas">+</span></summary><div class="detalle">Higiene profunda, Indiba, vitamina C, Dermapen y experiencias para devolver luminosidad a tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Cuidado facial base &amp; avanzado</p><ul><li><span>Higiene facial</span><span>50 €</span></li><li><span>Higiene facial + Indiba</span><span>65 €</span></li><li><span>Tratamiento con Dermapen</span><span>80 €</span></li><li><span>Bono de 4 sesiones Dermapen</span><span>280 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Tratamientos personalizados</p><ul><li><span>Efecto GLOW · 45 min</span><span>55 €</span></li><li><span>Oxígeno</span><span>70 €</span></li><li><span>Vitamina C</span><span>75 €</span></li><li><span>Colágeno</span><span>80 €</span></li><li><span>Pack boda · 4 sesiones</span><span>250 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20un%20facial">→ Pedir cita</a></div></details>
+<details open id="corporales" data-vista="corporales"><summary><h3>Corporales · Láser &amp; Fotorejuvenecimiento</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><span class="icono-seccion"><svg class="icono-svg" width="72" height="72" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg></span>Tecnología avanzada integrada con calma y respeto por tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Fotorejuvenecimiento facial</p><ul><li><span>Sesión de fotorejuvenecimiento facial</span><span>80 €</span></li><li><span>Bono de 4 sesiones · con un tratamiento GLOW de regalo</span><span>Consultar</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona mini · 10 € por zona</p><ul><li><span>Línea alba</span><span>10 €</span></li><li><span>Areolas</span><span>10 €</span></li><li><span>Mentón</span><span>10 €</span></li><li><span>Nuca</span><span>10 €</span></li><li><span>Manos</span><span>10 €</span></li><li><span>Pies</span><span>10 €</span></li><li><span>Entrecejo</span><span>10 €</span></li><li><span>Patillas</span><span>10 €</span></li><li><span>Cuello</span><span>10 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona pequeña</p><ul><li><span>Perianal</span><span>15 €</span></li><li><span>Axilas</span><span>20 €</span></li><li><span>Ingles</span><span>30 €</span></li><li><span>Abdomen + pecho</span><span>30 €</span></li><li><span>Glúteos</span><span>30 €</span></li><li><span>Hombros + zona lumbar</span><span>30 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20l%C3%A1ser">→ Pedir cita</a></div></details>
+<details data-vista="faciales"><summary><h3>Mirada · Cejas y pestañas</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle">Diseño, laminado de cejas y lifting de pestañas para realzar tu expresión.<ul><li><span>Diseño de cejas</span><span>15 €</span></li><li><span>Depilación de cejas + labio</span><span>10 €</span></li><li><span>Tinte de cejas</span><span>15 €</span></li><li><span>Laminado de cejas</span><span>30 €</span></li><li><span>Laminado + diseño / depilación</span><span>35 €</span></li><li><span>Laminado + diseño + tinte</span><span>40 €</span></li><li><span>Tinte de pestañas</span><span>15 €</span></li><li><span>Lifting de pestañas</span><span>39 €</span></li><li><span>Lifting + tinte de pestañas</span><span>45 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20cejas%20o%20pesta%C3%B1as">→ Pedir cita</a></div></details>
+<details open data-vista="corporales"><summary><h3>Corporales · Depilación con cera</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><span class="icono-seccion"><svg class="icono-svg" width="72" height="72" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg></span>Cuidado artesanal y suave con cera caliente o tibia, respetuoso con tu piel.<ul><li><span>Piernas enteras + ingles</span><span>30 €</span></li><li><span>1/2 piernas</span><span>15 €</span></li><li><span>Ingles</span><span>15 €</span></li><li><span>Ingles brasileñas</span><span>20 €</span></li><li><span>Brazos</span><span>15 €</span></li><li><span>Axilas</span><span>10 €</span></li><li><span>Zona alba</span><span>10 €</span></li><li><span>Pecho + abdomen</span><span>35 €</span></li><li><span>Pecho</span><span>25 €</span></li><li><span>Espalda completa</span><span>35 €</span></li><li><span>Pecho + espalda</span><span>50 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20depilaci%C3%B3n%20con%20cera">→ Pedir cita</a></div></details>
 </div>
 </section>
 
@@ -363,7 +409,7 @@ footer .logo img{width:86px;height:86px}
 <path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/>
 <path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg><p class="eyebrow">Productos · Natura Bissé</p><h2>Muchos productos, entre ellos estos</h2>
 <p>En el centro vendemos muchos productos de Natura Bissé y de otras líneas que trabajo en cabina. Entre ellos están estos, algunos de los que más me piden mis clientas. Si buscas otro, pregúntame: seguro que lo tengo o te lo consigo.</p></div>
-<div class="portada-productos"><img src="portada-productos.jpg" alt="Productos Natura Bissé en Estética Ana Márquez"><div><p>Natura Bissé · Barcelona</p><h2>Tu piel, también en casa</h2></div></div>
+<div class="portada-productos icono-banner"><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M38 34 h20"/><path d="M41 34 v-6 h14 v6"/><path d="M36 40 q0-6 6-6 h12 q6 0 6 6 v28 q0 6-6 6 h-12 q-6 0-6-6Z"/><path d="M42 62 C48 54 54 48 60 44"/><path d="M48 55 q-8-1-11-9 q8 0 11 9Z"/><path d="M55 49 q-7-3-8-11 q7 2 8 11Z"/></svg><div><p>Natura Bissé · Barcelona</p><h2>Tu piel, también en casa</h2></div></div>
 <div class="rejilla">
 <article class="producto"><div class="hueco"><img src="producto-set-colageno.jpg" alt="Set Essential Shock (R)Evolution de Natura Bissé"></div><h3>Set Essential Shock (R)Evolution</h3><p>Suero Collagen Matrix y crema Collagen Cream reafirmante para piel seca. El dúo completo de colágeno.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Set%20Essential%20Shock%20%28R%29Evolution%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
 <article class="producto"><div class="hueco"><img src="producto-diamond.jpg" alt="Diamond Luminous Perfecting Serum de Natura Bissé"></div><h3>Diamond Luminous Perfecting Serum</h3><p>Suero rejuvenecedor corrector de manchas, 40 ml. Para un tono más uniforme y luminoso.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Diamond%20Luminous%20Perfecting%20Serum%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
@@ -399,6 +445,7 @@ footer .logo img{width:86px;height:86px}
 
 <!-- 5 · Pedir cita y dónde estamos -->
 <section class="cita-mapa revela" id="cita" data-vista="inicio cita">
+<p class="frase-piel">La piel no entiende de edades, entiende de necesidades.</p>
 <div class="dos">
 <div>
 <p class="eyebrow" style="color:#fff">Pedir cita · Dónde estamos</p>
@@ -466,7 +513,7 @@ Lunes a viernes 10–14 y 16–20<br>Sábados 10–14
 </div>
 
 <footer>
-<span class="logo"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"><span>Ana Márquez</span></span>
+<span class="logo"><span class="logo-marco"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><span>Ana Márquez</span></span>
 <span>C. Cesáreo Marco Yagüe, nº 14 bajo · 46300 Utiel</span><span>609 87 33 38 · 962 17 02 12</span><span>L–V 10–14 y 16–20 · S 10–14</span><span>@anamarquezesteticautiel</span><span><a href="mailto:hola@anamarquez.space">hola@anamarquez.space</a></span>
 <span>© 2026 Estética Ana Márquez · Utiel</span><span class="legal-links"><a href="#legal">Aviso legal</a><a href="#legal">Privacidad</a><a href="#legal">Cookies</a></span>
 </footer>
@@ -477,7 +524,7 @@ Lunes a viernes 10–14 y 16–20<br>Sábados 10–14
 <div id="news">
 <button class="cerrar" onclick="cerrarNews()" aria-label="Cerrar">×</button>
 <svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/><path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg>
-<img class="logo-news" src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"><p class="eyebrow">La carta de Ana</p>
+<span class="logo-marco"><img class="logo-news" src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><p class="eyebrow">La carta de Ana</p>
 <h2>Cuida tu piel también en casa</h2>
 <p>Déjame tu correo y te mando, de vez en cuando, consejos para tu piel, novedades de tratamientos y productos, y huecos libres en la agenda. Sin spam, con mimo.</p>
 <form onsubmit="registrarNews(event)">
@@ -581,7 +628,7 @@ function responder(q){
  if(/instagram|facebook|redes/.test(q))
   return 'Nos encuentras en Instagram y Facebook como @anamarquezesteticautiel.';
  if(/newsletter|carta|correo|email/.test(q))
-  return 'La carta de Ana llegará muy pronto: consejos para tu piel, novedades y aviso de huecos libres. Mientras tanto, pregúntale a Ana por WhatsApp y te avisa.';
+  return 'Puedes apuntarte a La carta de Ana al entrar en la web: consejos para tu piel, novedades y aviso de huecos libres. Sin spam.';
  if(/facial|glow|limpieza|piel|indiba|dermapen|vitamina|colágeno|colageno|oxígeno|oxigeno|boda/.test(q))
   return 'Faciales: higiene facial 50 €, higiene + Indiba 65 €, Dermapen 80 € (bono de 4 sesiones 280 €), Efecto GLOW 55 €, Oxígeno 70 €, Vitamina C 75 €, Colágeno 80 € y Pack boda de 4 sesiones 250 €.';
  if(/láser|laser|fotorejuven/.test(q))
@@ -607,11 +654,8 @@ function cerrarNews(){document.getElementById('news-fondo').classList.remove('ab
 function registrarNews(e){e.preventDefault();
  document.getElementById('news').innerHTML='<p class="eyebrow">La carta de Ana</p><h2>¡Gracias!</h2><p>Revisa tu correo y confirma el registro para empezar a recibirla.</p><button class="pastilla" onclick="cerrarNews()">Seguir viendo la web</button>';
  try{localStorage.setItem('news-ana',Date.now())}catch(e){}}
-/* Popup de La carta de Ana DESACTIVADO hasta conectar Brevo/MailerLite:
-   el formulario aún no guarda los correos en ninguna lista.
-   Para activarlo, conectar primero la plataforma y quitar el comentario de abajo. */
-/* setTimeout(()=>{let visto=0;try{visto=+localStorage.getItem('news-ana')||0}catch(e){}
- if(Date.now()-visto>14*24*3600*1000)document.getElementById('news-fondo').classList.add('abierto');},4000); */
+setTimeout(()=>{let visto=0;try{visto=+localStorage.getItem('news-ana')||0}catch(e){}
+ if(Date.now()-visto>14*24*3600*1000)document.getElementById('news-fondo').classList.add('abierto');},4000);
 document.getElementById('news-fondo').addEventListener('click',e=>{if(e.target.id==='news-fondo')cerrarNews();});
 
 
