@@ -1,196 +1,800 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Belleza, calma y tratamientos estéticos en Ana Márquez Estética & Bienestar, en Utiel. Descubre la carta y reserva tu cita.">
-  <meta name="theme-color" content="#fdfbf7">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Ana Márquez Estética & Bienestar | Utiel">
-  <meta property="og:description" content="Un refugio de bienestar donde la innovación y la tradición mediterránea se encuentran.">
-  <title>Ana Márquez Estética & Bienestar | Utiel</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ana Márquez · Estética & Bienestar en Utiel</title>
+<link rel="icon" href="logo-ana-marquez.jpeg">
+<meta name="description" content="Soy Ana Márquez, dueña y única profesional de Estética Ana Márquez en Utiel. Te atiendo personalmente. Faciales, láser, cejas y pestañas y depilación. Pide tu cita.">
+<style>
+:root{--crema:#F4F1EC;--hueso:#EDE8E0;--salvia:#A8B5A0;--salvia-oscuro:#66755E;--tinta:#1A1A18;--gris:#6B675F;--linea:#D8D0C2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--crema);color:var(--tinta);font:400 16px/1.65 -apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(34px,4.4vw,52px)}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--salvia-oscuro);margin-bottom:16px}
+.top{border-bottom:1px solid var(--linea);text-align:center;padding:9px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:30;background:rgba(244,241,236,.94);backdrop-filter:blur(8px);
+display:flex;align-items:center;justify-content:space-between;padding:16px 4vw}
+.logo{font-family:Georgia,serif;font-size:27px}
+.logo small{display:block;text-align:center;font:400 8px Arial;letter-spacing:.34em;text-transform:uppercase;color:var(--gris)}
+nav{display:flex;gap:30px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:820px){nav{display:none}}
+.pastilla{display:inline-block;background:var(--tinta);color:var(--crema);border-radius:999px;padding:14px 30px;
+font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:0;cursor:pointer}
+.flecha{font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--tinta);padding-bottom:5px}
+section{padding:clamp(76px,10vw,132px) 5vw}
+.centro{max-width:640px;margin:0 auto 54px;text-align:center}
+.centro p{color:var(--gris);margin-top:18px}
+/* Portada: quién es la dueña */
+.portada{display:grid;grid-template-columns:1.05fr .95fr;padding:0;min-height:92svh}
+.portada .texto{display:flex;flex-direction:column;justify-content:center;padding:8vw 5vw 8vw 7vw}
+.portada h1{font-size:clamp(44px,6.4vw,78px);margin-bottom:24px}
+.portada h1 em{color:var(--salvia-oscuro)}
+.portada p{color:var(--gris);max-width:500px;margin-bottom:18px}
+.portada .cta{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.portada .foto{overflow:hidden}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;filter:saturate(.92) contrast(1.03)}
+@media(max-width:820px){.portada{grid-template-columns:1fr}.portada .foto{height:56svh;order:-1}.portada .texto{padding:48px 24px}}
+/* Su técnica */
+.tecnica{background:var(--hueso)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;max-width:1180px;margin:auto}
+@media(max-width:860px){.pasos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pasos{grid-template-columns:1fr}}
+.paso{border-top:1px solid var(--tinta);padding-top:24px}
+.paso .num{font-family:Georgia,serif;color:var(--salvia-oscuro);margin-bottom:38px}
+.paso h3{font-size:24px;margin-bottom:10px}.paso p{color:var(--gris);font-size:15px}
+.cita{max-width:760px;margin:70px auto 0;text-align:center;font-family:Georgia,serif;font-style:italic;
+font-size:clamp(22px,3vw,30px);line-height:1.4;color:var(--salvia-oscuro)}
+/* Servicios desplegables */
+.desplegables{max-width:880px;margin:auto}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:28px 4px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(24px,3vw,34px)}
+summary .desde{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro);white-space:nowrap}
+summary .mas{font-family:Georgia,serif;font-size:28px;color:var(--salvia-oscuro)}
+details[open] .mas{transform:rotate(45deg)}
+.detalle{padding:0 4px 32px;color:var(--gris);max-width:680px}
+.detalle ul{list-style:none;margin:18px 0 24px}
+.detalle li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--hueso);color:var(--tinta)}
+.detalle li span:last-child{white-space:nowrap}
+/* Productos */
+.productos{background:var(--hueso)}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1240px;margin:auto}
+@media(max-width:900px){.rejilla{grid-template-columns:repeat(2,1fr)}}
+.producto{background:var(--crema);padding:18px}
+.producto .hueco{aspect-ratio:4/5;background:linear-gradient(160deg,#DDE3D5,var(--salvia));
+display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:16px}
+.producto h3{font-size:21px;margin:18px 0 6px}
+.producto p{color:var(--gris);font-size:14px}
+/* Cita y dónde estamos */
+.cita-mapa{background:var(--salvia);color:#fff}
+.cita-mapa h2{color:#fff}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1180px;margin:auto;align-items:start}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+.cita-mapa p{color:rgba(255,255,255,.92);margin:18px 0;max-width:460px}
+.cita-mapa .pastilla{background:var(--tinta)}
+.datos{margin-top:36px;font-size:15px;line-height:2}
+.mapa{width:100%;height:460px;border:0;filter:grayscale(.25) sepia(.12)}
+footer{padding:58px 5vw 104px;display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;color:var(--gris);font-size:14px}
+footer .logo{color:var(--tinta)}
+/* Bot */
+#bot-boton{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--tinta);color:var(--crema);
+border:0;border-radius:999px;padding:16px 24px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#bot{position:fixed;right:20px;bottom:86px;z-index:50;width:min(370px,calc(100vw - 32px));background:#fff;
+border:1px solid var(--linea);display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.16)}
+#bot.abierto{display:flex}
+#bot .cab{background:var(--salvia-oscuro);color:#fff;padding:18px 20px}
+#bot .cab b{font-family:Georgia,serif;font-weight:400;font-size:20px;display:block}
+#bot .cab span{font-size:12px;color:rgba(255,255,255,.85)}
+#mensajes{padding:18px;display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto;background:var(--crema)}
+.msg{max-width:86%;padding:11px 14px;font-size:14px;line-height:1.5}
+.msg.bot{background:#fff;border:1px solid var(--linea);align-self:flex-start}
+.msg.yo{background:var(--salvia);color:#fff;align-self:flex-end}
+.msg a{text-decoration:underline;font-weight:600}
+#rapidas{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:#fff}
+#rapidas button{border:1px solid var(--salvia-oscuro);color:var(--salvia-oscuro);background:#fff;border-radius:999px;
+padding:8px 13px;font-size:12px;cursor:pointer}
+#bot form{display:flex;border-top:1px solid var(--linea)}
+#bot input{flex:1;border:0;padding:15px;font-size:14px;outline:none}
+#bot form button{border:0;background:var(--tinta);color:var(--crema);padding:0 20px;cursor:pointer}
+@media(max-width:760px){#bot-boton{bottom:16px}}
+
+/* Toque artesanal mediterráneo */
+body{background-image:radial-gradient(rgba(102,117,94,.055) 1px,transparent 1px);background-size:22px 22px}
+.portada .texto{position:relative}
+.portada .texto:before{content:"";position:absolute;right:6%;top:9%;width:150px;height:230px;
+border:1px solid rgba(102,117,94,.35);border-radius:90px 90px 0 0;pointer-events:none}
+.firma{font-family:"Segoe Script","Brush Script MT",cursive;font-size:34px;color:var(--salvia-oscuro);transform:rotate(-3deg);margin-top:34px}
+.ramita{display:block;margin:0 auto 18px;color:var(--salvia-oscuro)}
+.marquesina{overflow:hidden;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:16px 0;background:var(--crema)}
+.marquesina div{display:flex;gap:54px;width:max-content;animation:desliza 30s linear infinite;
+font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--salvia-oscuro);white-space:nowrap}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.portada .foto img{animation:respira 14s ease-in-out infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.06)}}
+.revela{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revela.visible{opacity:1;transform:none}
+.paso,.producto{transition:transform .35s ease}
+.paso:hover,.producto:hover{transform:translateY(-6px)}
+summary{transition:padding-left .3s ease}
+summary:hover{padding-left:14px}
+details .detalle{animation:abre .45s ease}
+@keyframes abre{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.pastilla{transition:transform .25s ease,background .25s ease}
+.pastilla:hover{transform:translateY(-2px);background:var(--salvia-oscuro)}
+#bot-boton{animation:latido 3.2s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.sol{position:absolute;width:120px;height:120px;border:1px solid rgba(102,117,94,.4);border-radius:50%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+
+/* Newsletter */
+#news-fondo{position:fixed;inset:0;z-index:80;background:rgba(26,26,24,.45);backdrop-filter:blur(3px);
+display:none;align-items:center;justify-content:center;padding:20px}
+#news-fondo.abierto{display:flex}
+#news{background:var(--crema);max-width:460px;width:100%;padding:44px 40px;position:relative;text-align:center;
+animation:abre .5s ease;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+#news h2{font-size:34px;margin-bottom:14px}
+#news p{color:var(--gris);font-size:15px;margin-bottom:24px}
+#news input[type=text],#news input[type=email]{width:100%;border:0;border-bottom:1px solid var(--linea);
+background:transparent;padding:14px 2px;font-size:15px;outline:none;margin-bottom:14px}
+#news label{display:flex;gap:9px;text-align:left;font-size:12px;color:var(--gris);margin:8px 0 22px}
+#news .cerrar{position:absolute;top:12px;right:16px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--gris)}
+#news .ahora{display:block;margin:16px auto 0;border:0;background:none;color:var(--gris);font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* Categorías tipo referencia, con imagen */
+.categorias{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1320px;margin:auto}
+@media(max-width:900px){.categorias{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.categorias{grid-template-columns:1fr}}
+.categoria{position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;align-items:flex-end;color:#fff}
+.categoria img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.categoria:hover img{transform:scale(1.06)}
+.categoria:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(26,26,24,.55))}
+.categoria div{position:relative;z-index:1;padding:26px}
+.categoria h3{color:#fff;font-size:30px;margin-bottom:5px}
+.categoria p{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.detalle .foto-seccion{width:100%;height:300px;object-fit:cover;display:block;margin:6px 0 26px}
+.producto .hueco{padding:0;overflow:hidden;background:#fff}
+.producto .hueco img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+/* Regala experiencias */
+.regala{display:grid;grid-template-columns:1fr 1fr;padding:0;background:var(--hueso)}
+.regala .foto{overflow:hidden;min-height:620px}
+.regala .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.regala .texto{display:flex;flex-direction:column;justify-content:center;padding:8vw 6vw}
+.regala p{color:var(--gris);margin:18px 0;max-width:470px}
+.tarjeta-regalo{background:linear-gradient(135deg,#7C8B72,#A8B5A0);color:#fff;padding:34px;margin:14px 0 26px;position:relative;overflow:hidden}
+.tarjeta-regalo:before{content:"";position:absolute;right:-50px;top:-70px;width:190px;height:190px;border:1px solid rgba(255,255,255,.45);border-radius:50%}
+.tarjeta-regalo .marca{font-family:Georgia,serif;font-size:24px}
+.tarjeta-regalo .para{font-family:"Segoe Script","Brush Script MT",cursive;font-size:30px;margin:22px 0 4px}
+.tarjeta-regalo .importe{font-family:Georgia,serif;font-size:44px}
+.importes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.importes button{border:1px solid var(--salvia-oscuro);background:transparent;color:var(--salvia-oscuro);
+border-radius:999px;padding:10px 20px;cursor:pointer;font-size:14px}
+.importes button.activo{background:var(--salvia-oscuro);color:#fff}
+.regala input[type=text]{width:100%;border:0;border-bottom:1px solid var(--linea);background:transparent;
+padding:13px 2px;font-size:15px;outline:none;margin-bottom:24px}
+.regala .acciones{display:flex;gap:14px;flex-wrap:wrap}
+.regala .secundario{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+@media(max-width:820px){.regala{grid-template-columns:1fr}.regala .foto{min-height:400px}}
+
+/* Vistas por sección: no todo en una sola página larga */
+[data-vista]{display:none}
+[data-vista].vista-activa{display:block}
+.marquesina.vista-activa{display:block}
+.portada.vista-activa{display:grid}
+.regala.vista-activa{display:grid}
+.volver{display:inline-block;margin-bottom:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia-oscuro)}
+nav a.activo{color:var(--salvia-oscuro);border-bottom:1px solid var(--salvia-oscuro);padding-bottom:3px}
+
+.logo{display:flex;align-items:center;gap:14px}
+.logo img{width:62px;height:62px;border-radius:50%;object-fit:cover;display:block}
+footer .logo img{width:86px;height:86px}
+#news .logo-news{width:92px;height:92px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:block}
+
+#bot-boton{display:flex;align-items:center;gap:10px}
+#bot-boton .robot{width:34px;height:34px;color:var(--salvia)}
+#bot .cab{display:flex;align-items:center;gap:14px}
+#bot .cab .robot{width:44px;height:44px;color:#fff;flex:none}
+.producto .precio-producto{font-family:Georgia,serif;font-size:18px;color:var(--tinta);margin:14px 0 10px}
+
+.portada-productos{position:relative;max-width:1240px;margin:0 auto 54px;overflow:hidden}
+.portada-productos img{width:100%;height:440px;object-fit:cover;display:block}
+.portada-productos:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(26,26,24,.55))}
+.portada-productos div{position:absolute;left:0;right:0;bottom:0;z-index:1;text-align:center;color:#fff;padding:34px}
+.portada-productos h2{color:#fff;font-size:clamp(36px,5vw,58px)}
+.portada-productos p{color:rgba(255,255,255,.9);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+@media(max-width:700px){.portada-productos img{height:320px}}
+
+/* Legal y cookies */
+.legal-links{display:flex;gap:18px;flex-wrap:wrap}
+.legal-links a{color:var(--salvia-oscuro);text-decoration:underline;text-underline-offset:3px}
+#legal{max-width:860px;margin:0 auto;padding:70px 5vw 90px}
+#legal h2{font-size:clamp(34px,5vw,54px);margin-bottom:14px}
+#legal details{border-top:1px solid var(--linea);padding:20px 0}
+#legal summary{cursor:pointer;font-family:Georgia,serif;font-size:24px;color:var(--tinta)}
+#legal p,#legal li{color:var(--gris);line-height:1.75;font-size:15px}
+#legal .pendiente{background:#fff3cd;color:#6b5410;padding:1px 7px;border-radius:6px;font-weight:600}
+#cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;background:#fffdf8;border:1px solid var(--linea);border-radius:18px;padding:18px 20px;box-shadow:0 18px 50px rgba(26,26,24,.18);display:none;max-width:720px;margin:0 auto}
+#cookies p{margin:0 0 14px;color:var(--gris);font-size:14px;line-height:1.6}
+#cookies .botones{display:flex;gap:10px;flex-wrap:wrap}
+#cookies button{border:1px solid var(--salvia-oscuro);background:transparent;color:var(--salvia-oscuro);padding:10px 22px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+#cookies button.aceptar{background:var(--salvia-oscuro);color:#fff}
+.mapa-espera{display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--gris);background:rgba(255,255,255,.55);border-radius:18px;min-height:280px;line-height:1.7}
+
+/* Foto de la tarjeta regalo: más pequeña y entera, sin recorte. La portada queda como estaba. */
+.regala .foto{display:flex;align-items:center;justify-content:center;min-height:auto;padding:44px 5vw}
+.regala .foto img{width:auto;max-width:78%;height:auto;max-height:520px;object-fit:contain;box-shadow:0 24px 60px rgba(26,26,24,.12)}
+@media(max-width:820px){
+ .regala .foto{min-height:auto;padding:30px 24px 6px}
+ .regala .foto img{max-width:72%;max-height:420px}
+}
+
+/* Cómo tienes la piel · test de Ana */
+:root{--arena:#D9C7A7;--dorado:#B08D57;--oliva:#3F4A3A}
+.piel{background:linear-gradient(180deg,var(--hueso),var(--crema));position:relative;overflow:hidden}
+.piel:before{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border:1px solid rgba(176,141,87,.45);border-radius:50%;pointer-events:none}
+.piel:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border:1px solid rgba(102,117,94,.35);border-radius:50%;pointer-events:none}
+.piel .centro h2{letter-spacing:.04em}
+.piel .centro h2 em{color:var(--salvia-oscuro)}
+.test-piel{max-width:820px;margin:0 auto;background:rgba(244,241,236,.82);border:1px solid var(--arena);padding:clamp(28px,5vw,52px);position:relative;z-index:1;font-family:Montserrat,"Montserrat Light",-apple-system,"Segoe UI",Arial,sans-serif;font-weight:300}
+.test-piel .pasos-test{display:flex;gap:10px;justify-content:center;margin-bottom:30px}
+.test-piel .punto{width:34px;height:2px;background:var(--arena)}
+.test-piel .punto.activo{background:var(--dorado)}
+.test-piel h3{font-size:clamp(25px,3.4vw,34px);letter-spacing:.05em;text-align:center;margin-bottom:8px;color:var(--oliva)}
+.test-piel .ayuda{text-align:center;color:var(--gris);font-size:14px;margin-bottom:28px}
+.opciones-piel{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.opciones-piel{grid-template-columns:1fr}}
+.opcion-piel{border:1px solid var(--linea);background:#fffdf8;color:var(--tinta);padding:18px 20px;text-align:left;cursor:pointer;font:inherit;font-size:15px;transition:border-color .25s,background .25s,transform .25s}
+.opcion-piel small{display:block;color:var(--gris);font-size:13px;margin-top:3px}
+.opcion-piel:hover{border-color:var(--dorado);transform:translateY(-2px)}
+.opcion-piel.elegida{border-color:var(--salvia-oscuro);background:#EEF1E9;box-shadow:inset 0 0 0 1px var(--salvia-oscuro)}
+.test-piel .aviso-piel{display:flex;gap:10px;align-items:flex-start;margin:24px 0 4px;color:var(--gris);font-size:13px;line-height:1.55;cursor:pointer}
+.test-piel .aviso-piel input{margin-top:3px;accent-color:var(--salvia-oscuro)}
+.test-piel .acciones-test{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap}
+.test-piel .atras{border:0;background:none;color:var(--salvia-oscuro);cursor:pointer;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 0}
+.test-piel .siguiente{background:var(--oliva);color:var(--crema);border:0;border-radius:999px;padding:15px 32px;cursor:pointer;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.test-piel .siguiente:disabled{opacity:.35;cursor:default}
+.resultado-piel{text-align:center}
+.resultado-piel .para-ti{font-family:Georgia,serif;font-style:italic;color:var(--dorado);font-size:20px;margin-bottom:10px}
+.resultado-piel h3{margin-bottom:14px}
+.resultado-piel>p{color:var(--gris);max-width:560px;margin:0 auto 26px}
+.reco-piel{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin-bottom:28px}
+@media(max-width:620px){.reco-piel{grid-template-columns:1fr}}
+.reco-piel article{border:1px solid var(--arena);background:#fffdf8;padding:24px}
+.reco-piel .etiqueta{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dorado);margin-bottom:12px}
+.reco-piel h4{font-family:Georgia,serif;font-weight:400;font-size:23px;line-height:1.2;color:var(--oliva);margin-bottom:8px}
+.reco-piel p{color:var(--gris);font-size:14px}
+.reco-piel .precio-reco{font-family:Georgia,serif;font-size:19px;color:var(--tinta);margin-top:14px}
+.reco-piel ul{list-style:none}
+.reco-piel li{padding:9px 0;border-bottom:1px solid var(--hueso);font-size:14px}
+.reco-piel li:last-child{border-bottom:0}
+.reco-piel li span{display:block;color:var(--gris);font-size:12px}
+.resultado-piel .nota{font-size:13px;color:var(--gris);max-width:540px;margin:22px auto 0}
+
+/* Cambios 29-12-2026 pedidos por Alexandra */
+/* 1 · Logo redondo sin bordes blancos: marco que recorta y zoom sobre el círculo verde */
+.logo-marco{display:inline-flex;flex:none;width:62px;height:62px;border-radius:50%;overflow:hidden}
+.logo-marco img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.24)}
+footer .logo-marco{width:86px;height:86px}
+#news .logo-marco{width:92px;height:92px;margin:0 auto 16px;display:flex}
+#news .logo-marco img{margin:0}
+/* 2 · Cabecera: logo y nombre arriba del todo, con más aire */
+header{padding:20px 4vw;gap:28px;flex-wrap:wrap}
+nav{gap:34px;flex-wrap:wrap;justify-content:center}
+.logo{flex:none}
+.logo>span:last-child{white-space:nowrap}
+.logo small{letter-spacing:.3em}
+/* 3 · Secciones separadas y espaciosas, no en la misma línea apretada */
+.categorias{grid-template-columns:repeat(2,1fr);gap:30px;max-width:1180px}
+.categoria{aspect-ratio:4/3}
+@media(max-width:700px){.categorias{grid-template-columns:1fr;gap:22px}.categoria{aspect-ratio:4/3}}
+/* 4 · Sin silueta tipo puerta en «Hola, soy Ana Márquez» */
+.portada .texto:before{content:none;display:none}
+/* 5 · Iconos dorados en vez de foto en corporales y productos; regala con la carta entera */
+.categoria.icono{background:linear-gradient(160deg,#F3EDE3,#E7DCC8);color:var(--tinta);align-items:center;justify-content:center;text-align:center}
+.categoria.icono:after{content:none}
+.categoria.icono div{padding:36px 26px}
+.categoria.icono h3{color:#46523E}
+.categoria.icono p{color:#7C8770}
+.categoria.icono .icono-svg{display:block;margin:0 auto 20px;color:#C6A15B}
+.categoria.regala-card{background:#fffdf8}
+.categoria.regala-card img{object-fit:contain;padding:18px 18px 86px}
+.categoria.regala-card:after{background:linear-gradient(180deg,transparent 62%,rgba(255,253,248,.97) 88%)}
+.categoria.regala-card h3{color:#46523E}
+.categoria.regala-card p{color:#7C8770}
+.icono-seccion{display:flex;align-items:center;justify-content:center;padding:30px 0 8px;color:#C6A15B}
+.portada-productos.icono-banner{background:linear-gradient(160deg,#F3EDE3,#E7DCC8);padding:64px 30px 54px;text-align:center}
+.portada-productos.icono-banner:after{content:none}
+.portada-productos.icono-banner div{position:static;padding:0;color:#46523E}
+.portada-productos.icono-banner h2{color:#46523E}
+.portada-productos.icono-banner p{color:#7C8770}
+.portada-productos.icono-banner .icono-svg{display:block;margin:0 auto 18px;color:#C6A15B}
+/* 7 · Frase antes de reservar */
+.frase-piel{display:block;width:100%;max-width:820px;margin:0 auto 54px;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.3;color:#fff;letter-spacing:.02em}
+
+@media(max-width:620px){
+ header{padding:14px 16px;gap:12px}
+ .logo{gap:10px;font-size:21px}
+ .logo-marco{width:50px;height:50px}
+ header .pastilla{padding:11px 18px}
+}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <script>
-    const CONFIG = {
-      negocio: {
-        nombre: "Ana Márquez",
-        sector: "Estética & Bienestar",
-        eslogan: "El equilibrio entre la belleza natural y el bienestar mediterráneo.",
-        telefono: "+34 609 87 33 38",
-        telefonoAlt: "+34 962 17 02 12",
-        whatsapp: "34609873338",
-        whatsappMensaje: "Hola, me gustaría informarme sobre los tratamientos de Ana Márquez.",
-        asistenteWebhook: "",
-        web: "",
-        seoTitle: "Ana Márquez Estética & Bienestar | Utiel",
-        seoDescription: "Belleza, calma y tratamientos estéticos en Ana Márquez Estética & Bienestar, en Utiel. Descubre la carta y reserva tu cita.",
-        redes: {
-          instagram: "https://www.instagram.com/anamarquezesteticautiel/",
-          facebook: "https://www.facebook.com/anamarquezesteticautiel/"
-        }
-      },
-      tema: {
-        colorPrincipal: "#556b2f",
-        fondo: "#ffffff",
-        fondoAlterno: "#ffffff",
-        texto: "#493f35",
-        radio: "24px",
-        fuenteTitulos: "Cormorant Garamond",
-        fuenteTexto: "Lato"
-      },
-      hero: {
-        titular: "Belleza y bienestar en Utiel.",
-        subtitulo: "Tratamientos personalizados para cuidar tu piel, sentirte bien y conectar contigo.",
-        botonPrincipal: "Descubrir tratamientos",
-        botonSecundario: "Reservar experiencia",
-        puntos: ["Cuidado a tu medida", "Tecnología estética", "Bienestar mediterráneo"]
-      },
-      galeria: {
-        id: "tratamientos",
-        titulo: "Tratamientos para sentirte bien",
-        subtitulo: "Rituales de cuidado diseñados para ti, con la calma y la atención que tu piel merece.",
-        botonItem: "Consultar tratamiento",
-        items: [
-          {
-            nombre: "Faciales & Glow",
-            precio: "Desde 50 €",
-            descripcion: "Higiene profunda, Indiba, vitamina C, Dermapen y experiencias para devolver luminosidad a tu piel.",
-            combinaCon: "Efecto Glow"
-          },
-          {
-            nombre: "Láser & Fotorejuvenecimiento",
-            precio: "Desde 10 €",
-            descripcion: "Tecnología avanzada integrada con calma y respeto por tu piel.",
-            combinaCon: "Fotorejuvenecimiento facial"
-          },
-          {
-            nombre: "Mirada & Expresión",
-            precio: "Desde 10 €",
-            descripcion: "Diseño, laminado de cejas y lifting de pestañas para realzar tu expresión.",
-            combinaCon: "Lifting de pestañas"
-          },
-          {
-            nombre: "Depilación tradicional con cera",
-            precio: "Desde 10 €",
-            descripcion: "Cuidado artesanal y suave con cera caliente o tibia.",
-            combinaCon: "Cuidado respetuoso con tu piel"
-          }
-        ]
-      },
-      carta: [
-        {
-          titulo: "Depilación con cera caliente o tibia",
-          descripcion: "Servicios tradicionales y respetuosos con tu piel.",
-          servicios: [
-            ["Piernas enteras + ingles", "30 €"], ["1/2 piernas", "15 €"], ["Ingles", "15 €"],
-            ["Ingles brasileñas", "20 €"], ["Brazos", "15 €"], ["Axilas", "10 €"],
-            ["Zona alba", "10 €"], ["Pecho + abdomen", "35 €"], ["Pecho", "25 €"],
-            ["Espalda completa", "35 €"], ["Pecho + espalda", "50 €"]
-          ]
-        },
-        {
-          titulo: "Tratamientos faciales & experiencias Glow",
-          descripcion: "Tratamientos diseñados para revitalizar y devolver luminosidad natural al rostro.",
-          grupos: [
-            { titulo: "Cuidado facial base & avanzado", servicios: [
-              ["Higiene facial", "50 €"], ["Higiene facial + Indiba", "65 €"],
-              ["Tratamiento con Dermapen", "80 €"], ["Bono de 4 sesiones Dermapen", "280 €"]
-            ] },
-            { titulo: "Tratamientos personalizados", servicios: [
-              ["Efecto GLOW · 45 min", "55 €"], ["Oxígeno", "70 €"], ["Vitamina C", "75 €"],
-              ["Colágeno", "80 €"], ["Pack boda · 4 sesiones", "250 €"]
-            ] }
-          ]
-        },
-        {
-          titulo: "Cejas y pestañas",
-          descripcion: "Resalta la armonía y expresión de tu mirada.",
-          servicios: [
-            ["Diseño de cejas", "15 €"], ["Depilación de cejas + labio", "10 €"],
-            ["Tinte de cejas", "15 €"], ["Laminado de cejas", "30 €"],
-            ["Laminado + diseño / depilación", "35 €"], ["Laminado + diseño + tinte", "40 €"],
-            ["Tinte de pestañas", "15 €"], ["Lifting de pestañas", "39 €"],
-            ["Lifting + tinte de pestañas", "45 €"]
-          ]
-        },
-        {
-          titulo: "Fotorejuvenecimiento & depilación láser",
-          descripcion: "Tratamientos avanzados con láser.",
-          grupos: [
-            { titulo: "Fotorejuvenecimiento facial", servicios: [["Sesión", "80 €"]] },
-            { titulo: "Depilación láser femenina · zona mini", nota: "10 € por zona", servicios: [
-              ["Línea alba", "10 €"], ["Areolas", "10 €"], ["Mentón", "10 €"], ["Nuca", "10 €"],
-              ["Manos", "10 €"], ["Pies", "10 €"], ["Entrecejo", "10 €"], ["Patillas", "10 €"], ["Cuello", "10 €"]
-            ] },
-            { titulo: "Depilación láser femenina · zona pequeña", servicios: [
-              ["Perianal", "15 €"], ["Axilas", "20 €"], ["Ingles", "30 €"],
-              ["Abdomen + pecho", "30 €"], ["Glúteos", "30 €"], ["Hombros + zona lumbar", "30 €"]
-            ] }
-          ],
-          promocion: "Con la compra del bono de 4 sesiones de fotorejuvenecimiento, te regalamos un tratamiento GLOW."
-        }
-      ],
-      nosotros: {
-        titulo: "¿Quién es Ana Márquez?",
-        texto: "Ana Márquez es la propietaria de Ana Márquez Estética & Bienestar. Está al frente de un espacio donde cada tratamiento se realiza con precisión y atención minuciosa al detalle. Su perfeccionismo y dedicación se reflejan en un cuidado personalizado, pensado para que cada persona se sienta atendida con mimo.",
-        datos: ["Propietaria del centro", "Precisión en cada detalle", "Perfección en cada detalle"],
-        fraseEstrella: "Yo pongo vuestras células en marcha en cabina y vosotras las mimáis en casa."
-      },
-      resenas: {
-        titulo: "Lo que cuentan nuestras clientas",
-        puntuacion: 5,
-        total: "Opiniones reales pendientes de verificar",
-        enlaceGoogle: "https://www.google.com/search?q=Ana+Marquez+Estetica+Utiel",
-        lista: [
-          { estrellas: 5, texto: "Un trato muy cercano y una gran profesionalidad. Me explicaron todo con calma y el resultado fue precioso.", nombre: "Ejemplo de opinión · Elena", fecha: "Texto de muestra" },
-          { estrellas: 5, texto: "Una experiencia tranquila, cuidada y personalizada. El centro transmite mucha limpieza y bienestar.", nombre: "Ejemplo de opinión · Laura", fecha: "Texto de muestra" },
-          { estrellas: 5, texto: "Encontré exactamente el tratamiento que necesitaba. Volveré por la atención y por cómo me hicieron sentir.", nombre: "Ejemplo de opinión · Marta", fecha: "Texto de muestra" }
-        ]
-      },
-      pilares: [
-        {
-          icono: "hoja",
-          titulo: "Cuidado consciente",
-          texto: "Tratamientos pensados para cuidar tu piel con atención, calma y cercanía."
-        },
-        {
-          icono: "sol",
-          titulo: "Innovación y tradición",
-          texto: "Tecnología estética avanzada y rituales de belleza inspirados en el bienestar mediterráneo."
-        },
-        {
-          icono: "manos",
-          titulo: "Belleza auténtica",
-          texto: "Un espacio tranquilo para resaltar tu versión más auténtica."
-        }
-      ],
-      ubicacion: {
-        titulo: "estamos en Utiel",
-        direccion: "C. Cesáreo Marco Yagüe, nº 14 bajo, 46300 Utiel, Valencia",
-        horario: [
-          { dias: [1, 2, 3, 4, 5], etiqueta: "Lunes a viernes", periodos: [{ inicio: "10:00", fin: "14:00" }, { inicio: "16:00", fin: "20:00" }] },
-          { dias: [6], etiqueta: "Sábados", periodos: [{ inicio: "10:00", fin: "14:00" }] }
-        ],
-        indicaciones: "Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:00 a 20:00, y los sábados de 10:00 a 14:00. Escríbenos o llámanos para consultar disponibilidad.",
-        mapaQuery: "Ana Márquez, C. Cesáreo Marco Yagüe 14, 46300 Utiel, Valencia"
-      },
-      faq: [
-        { p: "¿Cómo puedo reservar una cita?", r: "Escríbenos por WhatsApp o llámanos. Te ayudaremos a encontrar el tratamiento y el horario que mejor te vayan." },
-        { p: "¿Dónde puedo consultar los precios?", r: "Puedes consultar la carta de tratamientos y sus precios en esta página. Si necesitas orientación, escríbenos y te ayudaremos." },
-        { p: "¿Cuál es el horario del centro?", r: "Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:00 a 20:00, y los sábados de 10:00 a 14:00. Llámanos o escríbenos para consultar disponibilidad." },
-        { p: "¿Dónde está Ana Márquez?", r: "Estamos en C. Cesáreo Marco Yagüe, nº 14 bajo, 46300 Utiel, Valencia. Puedes abrir el mapa desde el enlace «Cómo llegar» del pie de página." }
-      ],
-      ctaFinal: {
-        titulo: "¿Te reservamos un ratito?",
-        texto: "Cuéntanos qué tratamiento te interesa y nos pondremos en contacto contigo para encontrar el mejor momento."
-      },
-      ubicacionLocal: "Utiel"
-    };
-  </script>
-  <script src="app.js" defer></script>
-</body>
-</html>
+<div class="top">Te atiende personalmente Ana, la dueña · Utiel</div>
+<header>
+<a class="logo" href="#inicio"><span class="logo-marco"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><span>Ana Márquez<small>Estética y bienestar</small></span></a>
+<nav><a href="#piel">Tu piel</a><a href="#faciales">Faciales</a><a href="#corporales">Corporales</a><a href="#productos">Productos</a><a href="#regala">Regala experiencias</a><a href="#cita">Contacto</a></nav>
+<a class="pastilla" href="#cita">Reservar cita</a>
+</header>
+
+<!-- 1 · Quién es la dueña -->
+<div class="portada" id="ana" data-vista="inicio">
+<div class="texto">
+<p class="eyebrow">Estética &amp; bienestar · Utiel</p>
+<h1>Hola, soy <em>Ana Márquez</em></h1>
+<p>Soy la propietaria de Estética Ana Márquez y la única profesional del centro. Todo pasa por mis manos: te recibo, valoro tu piel, te hago el tratamiento y sigo tu evolución visita a visita.</p>
+<p>Cuando pides cita sabes exactamente quién te va a atender: yo. Sin cambios de profesional, sin prisas y con precisión en cada detalle.</p>
+<div class="cta">
+<a class="pastilla" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20pedir%20cita">Pedir cita</a>
+<a class="flecha" href="#faciales">→ Ver tratamientos</a>
+</div>
+<p class="firma">Ana Márquez</p>
+</div>
+<div class="foto"><img src="ana-portada.jpg" alt="Ana Márquez, dueña de Estética Ana Márquez en Utiel" style="object-position:center 18%"></div>
+</div>
+
+<div class="marquesina" data-vista="inicio" aria-hidden="true"><div><span>Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · </span><span>Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · Calma mediterránea · Luz natural · Piel cuidada con mimo · Utiel · </span></div></div>
+
+<!-- 2 · Cómo lo lleva y su técnica -->
+<section class="tecnica revela" data-vista="inicio">
+<div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+<path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/>
+<path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg><p class="eyebrow">Cómo trabajo</p><h2>Mi técnica, paso a paso</h2>
+<p>Cuidado a tu medida, tecnología estética y bienestar mediterráneo. Así es cada visita conmigo.</p></div>
+<div class="pasos">
+<div class="paso"><p class="num">01</p><h3>Te escucho y valoro tu piel</h3><p>Antes de empezar miro tu piel y hablamos de lo que te preocupa. Nada de tratamientos en serie.</p></div>
+<div class="paso"><p class="num">02</p><h3>Te propongo solo lo que necesitas</h3><p>Diagnóstico honesto: si algo no te conviene, te lo digo. Tú decides sin presión.</p></div>
+<div class="paso"><p class="num">03</p><h3>Te trato yo, en cabina</h3><p>Precisión en cada detalle, con calma y con las manos de quien conoce tu piel.</p></div>
+<div class="paso"><p class="num">04</p><h3>Seguimos en casa</h3><p>Te digo cómo mimar tu piel entre visitas y reviso tu evolución en la siguiente cita.</p></div>
+</div>
+<p class="cita">“Yo pongo vuestras células en marcha en cabina y vosotras las mimáis en casa”.</p>
+</section>
+
+
+<!-- Cómo tienes la piel -->
+<section class="piel revela" id="piel" data-vista="inicio piel">
+<div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+<path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/>
+<path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg>
+<p class="eyebrow">Cómo tienes la piel</p><h2>Cuéntame tu piel, <em>te digo por dónde empezar</em></h2>
+<p>Tres toques y te propongo el tratamiento que mejor te vendría en cabina y qué Natura Bissé miraría para tu casa. Sin compromiso: la última palabra la tiene tu piel cuando la vea.</p></div>
+<div class="test-piel" id="como-tienes-la-piel">
+<div class="pasos-test" aria-hidden="true"><span class="punto activo"></span><span class="punto"></span><span class="punto"></span></div>
+<div id="test-piel-cuerpo" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="revela" style="padding-top:0" data-vista="inicio">
+<div class="centro"><p class="eyebrow">Tratamientos</p><h2>Elige tu momento</h2></div>
+<div class="categorias">
+<a class="categoria" href="#faciales"><img src="facial.jpg" alt="Tratamiento facial en un ambiente mediterráneo"><div><h3>Faciales</h3><p>Desde 50 €</p></div></a>
+<a class="categoria icono" href="#corporales"><div><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg><h3>Corporales</h3><p>Desde 10 €</p></div></a>
+<a class="categoria icono" href="#productos"><div><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M38 34 h20"/><path d="M41 34 v-6 h14 v6"/><path d="M36 40 q0-6 6-6 h12 q6 0 6 6 v28 q0 6-6 6 h-12 q-6 0-6-6Z"/><path d="M42 62 C48 54 54 48 60 44"/><path d="M48 55 q-8-1-11-9 q8 0 11 9Z"/><path d="M55 49 q-7-3-8-11 q7 2 8 11Z"/></svg><h3>Productos</h3><p>Natura Bissé</p></div></a>
+<a class="categoria regala-card" href="#regala"><img src="regala.jpg" alt="Tarjeta regalo de bienestar"><div><h3>Regala experiencias</h3><p>Tarjeta regalo</p></div></a>
+</div></section>
+
+
+<!-- 3 · Servicios desplegables -->
+<section id="servicios" class="revela" data-vista="faciales corporales">
+<div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+<path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/>
+<path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg>
+<a class="volver" href="#inicio">← Volver al inicio</a><p class="eyebrow">Servicios</p><h2 id="titulo-servicios">Tratamientos y precios</h2>
+<p>Toca cada servicio para desplegarlo. Todos los precios incluyen IVA.</p></div>
+<div class="desplegables">
+<details open id="faciales" data-vista="faciales"><summary><h3>Faciales</h3><span class="desde">Desde 50 €</span><span class="mas">+</span></summary><div class="detalle">Higiene profunda, Indiba, vitamina C, Dermapen y experiencias para devolver luminosidad a tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Cuidado facial base &amp; avanzado</p><ul><li><span>Higiene facial</span><span>50 €</span></li><li><span>Higiene facial + Indiba</span><span>65 €</span></li><li><span>Tratamiento con Dermapen</span><span>80 €</span></li><li><span>Bono de 4 sesiones Dermapen</span><span>280 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Tratamientos personalizados</p><ul><li><span>Efecto GLOW · 45 min</span><span>55 €</span></li><li><span>Oxígeno</span><span>70 €</span></li><li><span>Vitamina C</span><span>75 €</span></li><li><span>Colágeno</span><span>80 €</span></li><li><span>Pack boda · 4 sesiones</span><span>250 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20un%20facial">→ Pedir cita</a></div></details>
+<details open id="corporales" data-vista="corporales"><summary><h3>Corporales · Láser &amp; Fotorejuvenecimiento</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><span class="icono-seccion"><svg class="icono-svg" width="72" height="72" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg></span>Tecnología avanzada integrada con calma y respeto por tu piel.<p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Fotorejuvenecimiento facial</p><ul><li><span>Sesión de fotorejuvenecimiento facial</span><span>80 €</span></li><li><span>Bono de 4 sesiones · con un tratamiento GLOW de regalo</span><span>Consultar</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona mini · 10 € por zona</p><ul><li><span>Línea alba</span><span>10 €</span></li><li><span>Areolas</span><span>10 €</span></li><li><span>Mentón</span><span>10 €</span></li><li><span>Nuca</span><span>10 €</span></li><li><span>Manos</span><span>10 €</span></li><li><span>Pies</span><span>10 €</span></li><li><span>Entrecejo</span><span>10 €</span></li><li><span>Patillas</span><span>10 €</span></li><li><span>Cuello</span><span>10 €</span></li></ul><p style="margin:22px 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-oscuro)">Depilación láser femenina · zona pequeña</p><ul><li><span>Perianal</span><span>15 €</span></li><li><span>Axilas</span><span>20 €</span></li><li><span>Ingles</span><span>30 €</span></li><li><span>Abdomen + pecho</span><span>30 €</span></li><li><span>Glúteos</span><span>30 €</span></li><li><span>Hombros + zona lumbar</span><span>30 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20l%C3%A1ser">→ Pedir cita</a></div></details>
+<details data-vista="faciales"><summary><h3>Mirada · Cejas y pestañas</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle">Diseño, laminado de cejas y lifting de pestañas para realzar tu expresión.<ul><li><span>Diseño de cejas</span><span>15 €</span></li><li><span>Depilación de cejas + labio</span><span>10 €</span></li><li><span>Tinte de cejas</span><span>15 €</span></li><li><span>Laminado de cejas</span><span>30 €</span></li><li><span>Laminado + diseño / depilación</span><span>35 €</span></li><li><span>Laminado + diseño + tinte</span><span>40 €</span></li><li><span>Tinte de pestañas</span><span>15 €</span></li><li><span>Lifting de pestañas</span><span>39 €</span></li><li><span>Lifting + tinte de pestañas</span><span>45 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20cejas%20o%20pesta%C3%B1as">→ Pedir cita</a></div></details>
+<details open data-vista="corporales"><summary><h3>Corporales · Depilación con cera</h3><span class="desde">Desde 10 €</span><span class="mas">+</span></summary><div class="detalle"><span class="icono-seccion"><svg class="icono-svg" width="72" height="72" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M30 68 C42 52 54 38 68 28"/><path d="M40 56 q-13-2-18-14 q13 0 18 14Z"/><path d="M50 46 q-12-5-14-18 q12 3 14 18Z"/><path d="M60 37 q-10-8-9-21 q11 6 9 21Z"/><circle cx="36" cy="66" r="2.4"/><circle cx="54" cy="54" r="2.4"/></svg></span>Cuidado artesanal y suave con cera caliente o tibia, respetuoso con tu piel.<ul><li><span>Piernas enteras + ingles</span><span>30 €</span></li><li><span>1/2 piernas</span><span>15 €</span></li><li><span>Ingles</span><span>15 €</span></li><li><span>Ingles brasileñas</span><span>20 €</span></li><li><span>Brazos</span><span>15 €</span></li><li><span>Axilas</span><span>10 €</span></li><li><span>Zona alba</span><span>10 €</span></li><li><span>Pecho + abdomen</span><span>35 €</span></li><li><span>Pecho</span><span>25 €</span></li><li><span>Espalda completa</span><span>35 €</span></li><li><span>Pecho + espalda</span><span>50 €</span></li></ul><a class="flecha" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20cita%20para%20depilaci%C3%B3n%20con%20cera">→ Pedir cita</a></div></details>
+</div>
+</section>
+
+<!-- 4 · Productos más vendidos -->
+<section class="productos revela" id="productos" data-vista="productos">
+<a class="volver" href="#inicio">← Volver al inicio</a>
+<div class="centro"><svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+<path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/>
+<path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg><p class="eyebrow">Productos · Natura Bissé</p><h2>Muchos productos, entre ellos estos</h2>
+<p>En el centro vendemos muchos productos de Natura Bissé y de otras líneas que trabajo en cabina. Entre ellos están estos, algunos de los que más me piden mis clientas. Si buscas otro, pregúntame: seguro que lo tengo o te lo consigo.</p></div>
+<div class="portada-productos icono-banner"><svg class="icono-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#C6A15B" stroke-width="1.4" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M38 34 h20"/><path d="M41 34 v-6 h14 v6"/><path d="M36 40 q0-6 6-6 h12 q6 0 6 6 v28 q0 6-6 6 h-12 q-6 0-6-6Z"/><path d="M42 62 C48 54 54 48 60 44"/><path d="M48 55 q-8-1-11-9 q8 0 11 9Z"/><path d="M55 49 q-7-3-8-11 q7 2 8 11Z"/></svg><div><p>Natura Bissé · Barcelona</p><h2>Tu piel, también en casa</h2></div></div>
+<div class="rejilla">
+<article class="producto"><div class="hueco"><img src="producto-set-colageno.jpg" alt="Set Essential Shock (R)Evolution de Natura Bissé"></div><h3>Set Essential Shock (R)Evolution</h3><p>Suero Collagen Matrix y crema Collagen Cream reafirmante para piel seca. El dúo completo de colágeno.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Set%20Essential%20Shock%20%28R%29Evolution%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-diamond.jpg" alt="Diamond Luminous Perfecting Serum de Natura Bissé"></div><h3>Diamond Luminous Perfecting Serum</h3><p>Suero rejuvenecedor corrector de manchas, 40 ml. Para un tono más uniforme y luminoso.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Diamond%20Luminous%20Perfecting%20Serum%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-vitamina-c.jpg" alt="C+C Vitamin 20% Antiox Solution de Natura Bissé"></div><h3>C+C Vitamin 20% Antiox Solution</h3><p>Suero reafirmante con vitamina C, 30 ml. Luminosidad y firmeza en casa.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20C%2BC%20Vitamin%2020%25%20Antiox%20Solution%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-retinol.jpg" alt="Essential Shock Intense Retinol Night Renewal de Natura Bissé"></div><h3>Essential Shock Intense Retinol Night Renewal</h3><p>Suero de noche renovador y reafirmante con retinol y bakuchiol, 30 ml.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Essential%20Shock%20Intense%20Retinol%20Night%20Renewal%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-rosa-mosqueta.jpg" alt="NB Ceutical Rosa Mosqueta Oil de Natura Bissé"></div><h3>NB Ceutical Rosa Mosqueta Oil</h3><p>Aceite regenerador intensivo con rosa mosqueta y tamanu, 30 ml. Ideal para piel que necesita reparación.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20NB%20Ceutical%20Rosa%20Mosqueta%20Oil%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-kit-stabilizing.jpg" alt="Stabilizing New Skin Challenge de Natura Bissé"></div><h3>Stabilizing New Skin Challenge</h3><p>Kit para control de brillos y poros: esencia renovadora, mascarilla limpiadora y gel-crema sin aceite.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Stabilizing%20New%20Skin%20Challenge%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+<article class="producto"><div class="hueco"><img src="producto-gel-limpiador.jpg" alt="Stabilizing Facial Cleansing Gel de Natura Bissé"></div><h3>Stabilizing Facial Cleansing Gel</h3><p>Gel limpiador exfoliante espumoso con AHA y PHA, 200 ml. Limpieza diaria para piel mixta o grasa.</p><p class="precio-producto">Consultar precio</p><a class="flecha" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20el%20producto%20Stabilizing%20Facial%20Cleansing%20Gel%20de%20Natura%20Biss%C3%A9.%20%C2%BFMe%20dices%20el%20precio%20y%20si%20lo%20tienes%3F">→ Pedirlo por WhatsApp</a></article>
+</div>
+</section>
+
+
+<!-- Regala experiencias -->
+<section class="regala revela" id="regala" data-vista="regala">
+<div class="foto"><img src="regala.jpg" alt="Tarjeta regalo de Estética Ana Márquez"></div>
+<div class="texto">
+<a class="volver" href="#inicio">← Volver al inicio</a><p class="eyebrow">Regala experiencias</p>
+<h2>Regala un momento de calma</h2>
+<p>Escribe para quién es. No se compra en la web: me la pides por WhatsApp, te confirmo el precio personalmente y te la preparo con su sobre, lista para entregársela a esa persona tan querida.</p>
+<div class="tarjeta-regalo">
+<p class="marca">Ana Márquez · Estética &amp; Bienestar</p>
+<p class="para" id="tarjeta-para">Para ti</p>
+<p class="importe" id="tarjeta-importe">Consultar precio</p>
+<p style="color:rgba(255,255,255,.88);margin:8px 0 0">Tarjeta regalo · Utiel</p>
+</div>
+<input type="text" id="nombre-regalo" placeholder="¿Para quién es? Escribe su nombre" oninput="nombreRegalo(this.value)">
+<div class="acciones">
+<a class="pastilla" id="pedir-regalo" target="_blank" rel="noopener" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20una%20tarjeta%20regalo.%20%C2%BFCu%C3%A1l%20es%20el%20precio%3F">Pedirla por WhatsApp</a>
+<button class="pastilla secundario" onclick="guardarTarjeta()">Guardar la tarjeta</button>
+</div>
+</div>
+</section>
+
+<!-- 5 · Pedir cita y dónde estamos -->
+<section class="cita-mapa revela" id="cita" data-vista="inicio cita">
+<p class="frase-piel">La piel no entiende de edades, entiende de necesidades.</p>
+<div class="dos">
+<div>
+<p class="eyebrow" style="color:#fff">Pedir cita · Dónde estamos</p>
+<h2>¿Te reservo un ratito?</h2>
+<p>Escríbeme por WhatsApp con el tratamiento que quieres y los días que te vienen bien. Te confirmo yo personalmente.</p>
+<a class="pastilla" href="https://wa.me/34609873338?text=Hola%20Ana%2C%20quiero%20pedir%20cita">Pedir cita por WhatsApp</a>
+<p class="datos">
+C. Cesáreo Marco Yagüe 14 bajo<br>46300 Utiel, Valencia<br>
+609 87 33 38 · 962 17 02 12<br>
+Lunes a viernes 10–14 y 16–20<br>Sábados 10–14
+</p>
+</div>
+<div class="mapa-espera" id="mapa-espera">El mapa se carga si aceptas las cookies.<br>C. Cesáreo Marco Yagüe 14 bajo, Utiel</div>
+<iframe class="mapa" data-src="https://maps.google.com/maps?q=Calle%20Ces%C3%A1reo%20Marco%20Yag%C3%BCe%2014%2C%2046300%20Utiel%2C%20Valencia&output=embed" title="Mapa de Estética Ana Márquez en Utiel" loading="lazy"></iframe>
+</div>
+</section>
+
+
+<section id="legal" data-vista="legal">
+<p class="eyebrow">Información legal</p>
+<h2>Legal, privacidad y cookies</h2>
+<p><a class="flecha" href="#inicio">← Volver al inicio</a></p>
+
+<details open id="aviso-legal"><summary>Aviso legal</summary>
+<p><strong>Responsable de la web:</strong> Ana Márquez, Estética Ana Márquez.</p>
+<p><strong>Domicilio:</strong> C. Cesáreo Marco Yagüe, nº 14 bajo, 46300 Utiel, Valencia.</p>
+<p><strong>Teléfonos:</strong> 609 87 33 38 · 962 17 02 12.</p>
+<p><strong>NIF:</strong> <span class="pendiente">[pendiente de completar]</span></p>
+<p><strong>Correo electrónico de contacto:</strong> <a href="mailto:hola@anamarquez.space">hola@anamarquez.space</a></p>
+<p>Esta web informa sobre los tratamientos, productos y servicios de Estética Ana Márquez. Los precios mostrados incluyen IVA, salvo que se indique «Consultar precio». Pedir cita por WhatsApp es una solicitud: la cita solo queda confirmada cuando Ana la confirma personalmente.</p>
+<p>Los textos, el logotipo y las fotografías propias de esta web pertenecen a Estética Ana Márquez o se usan con permiso, y no pueden reutilizarse sin autorización.</p>
+</details>
+
+<details id="privacidad"><summary>Política de privacidad</summary>
+<p><strong>Responsable del tratamiento:</strong> Ana Márquez, Estética Ana Márquez, C. Cesáreo Marco Yagüe, nº 14 bajo, 46300 Utiel, Valencia. NIF: <span class="pendiente">[pendiente de completar]</span>. Contacto para privacidad: <a href="mailto:hola@anamarquez.space">hola@anamarquez.space</a> o por teléfono en el 609 87 33 38.</p>
+<p><strong>Qué datos tratamos y para qué:</strong></p>
+<ul>
+<li>Si pides cita o preguntas por WhatsApp o teléfono: tu nombre, tu teléfono y lo que nos cuentes, solo para atenderte, gestionar tu cita y responderte.</li>
+<li>Si te apuntas a «La carta de Ana»: tu nombre y tu correo, solo para enviarte consejos, novedades y huecos libres, hasta que te des de baja.</li>
+<li>El robot de esta web responde en tu propio navegador y no envía ni guarda tus preguntas en ningún servidor nuestro.</li>
+</ul>
+<p><strong>Base legal:</strong> tu consentimiento y, para las citas, la gestión de la relación contigo como clienta o cliente.</p>
+<p><strong>Con quién se comparten:</strong> no vendemos tus datos. WhatsApp, Google (mapa) y la plataforma de correo que se conecte para la newsletter tratan datos según sus propias políticas cuando tú usas esos servicios.</p>
+<p><strong>Cuánto tiempo:</strong> los datos de citas, el tiempo necesario para gestionarlas y cumplir obligaciones legales. Los de la newsletter, hasta que te des de baja.</p>
+<p><strong>Tus derechos:</strong> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiéndonos o llamándonos. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+</details>
+
+<details id="cookies-politica"><summary>Política de cookies</summary>
+<p>Esta web no usa cookies de publicidad ni de seguimiento propio.</p>
+<ul>
+<li><strong>Almacenamiento técnico:</strong> guardamos en tu navegador tu elección sobre cookies y si ya cerraste la ventana de «La carta de Ana», para no mostrártelas cada vez. No sirve para identificarte.</li>
+<li><strong>Google Maps:</strong> el mapa solo se carga si aceptas las cookies. Al cargarlo, Google puede instalar sus propias cookies según su política.</li>
+<li><strong>Enlaces externos:</strong> WhatsApp e Instagram aplican sus propias políticas cuando entras en ellos.</li>
+</ul>
+<p>Puedes cambiar tu elección borrando los datos de navegación de esta web en tu navegador; te volveremos a preguntar.</p>
+</details>
+</section>
+
+<div id="cookies" role="dialog" aria-label="Aviso de cookies">
+<p>Usamos solo almacenamiento técnico para recordar tus preferencias. El mapa de Google solo se carga si aceptas. <a href="#legal">Más información</a></p>
+<div class="botones">
+<button class="aceptar" onclick="elegirCookies(true)">Aceptar</button>
+<button onclick="elegirCookies(false)">Rechazar</button>
+</div>
+</div>
+
+<footer>
+<span class="logo"><span class="logo-marco"><img src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><span>Ana Márquez</span></span>
+<span>C. Cesáreo Marco Yagüe, nº 14 bajo · 46300 Utiel</span><span>609 87 33 38 · 962 17 02 12</span><span>L–V 10–14 y 16–20 · S 10–14</span><span>@anamarquezesteticautiel</span><span><a href="mailto:hola@anamarquez.space">hola@anamarquez.space</a></span>
+<span>© 2026 Estética Ana Márquez · Utiel</span><span class="legal-links"><a href="#legal">Aviso legal</a><a href="#legal">Privacidad</a><a href="#legal">Cookies</a></span>
+</footer>
+
+
+<!-- Newsletter: conectar el formulario con Brevo o MailerLite sustituyendo el onsubmit por la acción/embed de la plataforma -->
+<div id="news-fondo" role="dialog" aria-modal="true" aria-label="Registro en la newsletter">
+<div id="news">
+<button class="cerrar" onclick="cerrarNews()" aria-label="Cerrar">×</button>
+<svg class="ramita" width="74" height="30" viewBox="0 0 74 30" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 24 C24 16 48 10 70 6"/><path d="M18 19 q-7-9-15-9 q3 9 15 9Z"/><path d="M32 15 q-5-10-14-11 q1 10 14 11Z"/><path d="M47 11 q-3-10-12-12 q0 10 12 12Z"/><circle cx="24" cy="23" r="2.6"/><circle cx="42" cy="18" r="2.6"/></svg>
+<span class="logo-marco"><img class="logo-news" src="logo-ana-marquez.jpeg" alt="Logo de Estética Ana Márquez"></span><p class="eyebrow">La carta de Ana</p>
+<h2>Cuida tu piel también en casa</h2>
+<p>Déjame tu correo y te mando, de vez en cuando, consejos para tu piel, novedades de tratamientos y productos, y huecos libres en la agenda. Sin spam, con mimo.</p>
+<form onsubmit="registrarNews(event)">
+<input type="text" name="nombre" placeholder="Tu nombre" autocomplete="name">
+<input type="email" name="email" placeholder="Tu correo electrónico" required autocomplete="email">
+<label><input type="checkbox" required> Acepto recibir correos de Estética Ana Márquez y <a href="#legal">la política de privacidad</a>. Puedo darme de baja cuando quiera.</label>
+<button class="pastilla" type="submit" style="width:100%">Quiero recibirla</button>
+</form>
+<button class="ahora" onclick="cerrarNews()">Ahora no</button>
+</div></div>
+
+<!-- Bot -->
+<button id="bot-boton" onclick="alternarBot()" aria-label="Abrir el robot asistente"><svg class="robot" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<line x1="32" y1="6" x2="32" y2="16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<circle cx="32" cy="5" r="3.5" fill="currentColor"/>
+<rect x="10" y="16" width="44" height="34" rx="14" fill="currentColor"/>
+<rect x="4" y="28" width="6" height="12" rx="3" fill="currentColor"/>
+<rect x="54" y="28" width="6" height="12" rx="3" fill="currentColor"/>
+<circle cx="23" cy="31" r="4" fill="#F4F1EC"/><circle cx="41" cy="31" r="4" fill="#F4F1EC"/>
+<path d="M24 41 q8 6 16 0" stroke="#F4F1EC" stroke-width="3" stroke-linecap="round"/>
+<path d="M20 56 h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg><span>¿Dudas? Pregúntame</span></button>
+<div id="bot" aria-live="polite">
+<div class="cab"><svg class="robot" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+<line x1="32" y1="6" x2="32" y2="16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<circle cx="32" cy="5" r="3.5" fill="currentColor"/>
+<rect x="10" y="16" width="44" height="34" rx="14" fill="currentColor"/>
+<rect x="4" y="28" width="6" height="12" rx="3" fill="currentColor"/>
+<rect x="54" y="28" width="6" height="12" rx="3" fill="currentColor"/>
+<circle cx="23" cy="31" r="4" fill="#F4F1EC"/><circle cx="41" cy="31" r="4" fill="#F4F1EC"/>
+<path d="M24 41 q8 6 16 0" stroke="#F4F1EC" stroke-width="3" stroke-linecap="round"/>
+<path d="M20 56 h24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg><div><b>El robot de Ana</b><span>Respondo tus dudas al momento, sin molestar a Ana. Y si quieres cita, te llevo a su WhatsApp.</span></div></div>
+<div id="mensajes"></div>
+<div id="rapidas">
+<button onclick="preguntar('Quiero pedir cita')">Pedir cita</button>
+<button onclick="preguntar('¿Qué precios tenéis?')">Precios</button>
+<button onclick="preguntar('¿Cuál es el horario?')">Horario</button>
+<button onclick="preguntar('¿Dónde estáis?')">Dónde estamos</button>
+<button onclick="preguntar('¿Quién me atiende?')">¿Quién me atiende?</button>
+<button onclick="preguntar('¿Qué tratamiento me recomiendas?')">¿Qué me recomiendas?</button>
+<button onclick="preguntar('¿Qué productos vendéis?')">Productos Natura Bissé</button>
+<button onclick="preguntar('Quiero una tarjeta regalo')">Tarjeta regalo</button>
+</div>
+<form onsubmit="enviar(event)"><input id="texto" placeholder="Escribe tu pregunta…" autocomplete="off"><button>→</button></form>
+</div>
+
+<script>
+const WA='https://wa.me/34609873338?text='+encodeURIComponent('Hola Ana, quiero pedir cita');
+const caja=document.getElementById('mensajes');let saludado=false;
+function alternarBot(){const b=document.getElementById('bot');b.classList.toggle('abierto');
+ if(b.classList.contains('abierto')&&!saludado){saludado=true;
+ decir('bot','Hola, soy el robot de Ana 🤖 Pregúntame lo que quieras: tratamientos, precios, qué te conviene según tu piel, horario o dónde estamos. Así no llenamos el WhatsApp de Ana de preguntas. Y cuando quieras cita, te llevo directa.');}}
+function decir(quien,html){const d=document.createElement('div');d.className='msg '+quien;if(quien==='yo')d.textContent=html;else d.innerHTML=html;
+ caja.appendChild(d);caja.scrollTop=caja.scrollHeight;}
+function responder(q){
+ q=q.toLowerCase();
+ if(/cita|reserv|hueco|turno|apuntarme/.test(q))
+  return 'Perfecto. La cita te la confirma Ana personalmente por WhatsApp: <a href="'+WA+'" target="_blank" rel="noopener">pedir cita ahora</a>. Dile el tratamiento y los días que te vienen bien.';
+ if(/precio|cuesta|cuánto|cuanto|vale/.test(q)&&!/dermapen|indiba|vitamina|colágeno|colageno|oxígeno|oxigeno|glow|facial|láser|laser|fotorejuven|ceja|pestaña|lifting|laminado|cera|depila|higiene|boda|regalo/.test(q))
+  return 'Precios claros, con IVA incluido: faciales desde 50 €, láser desde 10 €, cejas y pestañas desde 10 € y depilación con cera desde 10 €. En Faciales y Corporales tienes la lista completa: Indiba, Dermapen, vitamina C, laminado de cejas y todas las zonas de láser.';
+ if(/horario|abr|abrís|cerr/.test(q))
+  return 'Abrimos de lunes a viernes de 10 a 14 y de 16 a 20, y los sábados de 10 a 14.';
+ if(/dónde|donde|dirección|direccion|llegar|utiel/.test(q))
+  return 'Estamos en C. Cesáreo Marco Yagüe 14 bajo, 46300 Utiel (Valencia). Abajo del todo tienes el mapa.';
+ if(/quién|quien|atiende|dueña|ana/.test(q))
+  return 'Te atiende siempre Ana Márquez, la dueña y única profesional del centro. Ella valora tu piel, te hace el tratamiento y sigue tu evolución.';
+
+ if(/recomiend|aconseja|qué me|que me|no sé|no se|duda/.test(q)&&!/seca|deshidrat|mancha|arruga|flacidez|grano|acn[eé]|grasa|poro|luminos|glow|vello|pelo|depil|ceja|pestaña|boda|evento/.test(q))
+  return 'Cuéntame qué te preocupa: ¿piel seca, manchas, arrugas, granitos, vello, cejas o un evento como una boda? Te digo qué tratamiento encaja y su precio. Y recuerda: Ana valora tu piel antes de empezar y solo te propone lo que necesitas.';
+ if(/seca|deshidrat|tirante/.test(q))
+  return 'Para piel seca o deshidratada encaja el tratamiento Oxígeno (70 €) o Colágeno (80 €), y para casa Ana te recomienda el producto Natura Bissé adecuado en tu visita. ¿Quieres que te lleve a WhatsApp para pedir cita? <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/mancha|melasma|tono/.test(q))
+  return 'Para manchas y tono irregular, Ana suele valorar el fotorejuvenecimiento facial (80 € la sesión, bono de 4 con un GLOW de regalo) o la Vitamina C (75 €). La elección depende de tu piel, por eso te la mira antes. <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/arruga|flacidez|edad|rejuvenec/.test(q))
+  return 'Para arrugas y firmeza tienes Colágeno (80 €), higiene + Indiba (65 €) o Dermapen (80 €, bono de 4 sesiones 280 €). Ana te dice cuál te conviene tras valorar tu piel. <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/grano|acné|acne|grasa|poro|punto negro/.test(q))
+  return 'Para piel grasa, poros o granitos, lo primero es la higiene facial (50 €) o higiene + Indiba (65 €). Ana adapta el tratamiento a tu piel en cabina. <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/luminos|apagad|glow|brillo|evento|fiesta/.test(q))
+  return 'Para luminosidad inmediata, el Efecto GLOW de 45 minutos (55 €) es el favorito antes de un evento. <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/vello|pelo|depil/.test(q)&&!/cera/.test(q))
+  return 'Para el vello tienes dos caminos: depilación con cera desde 10 € o láser, con zonas mini a 10 € y zonas pequeñas desde 15 €. Si me dices la zona, te digo el precio exacto.';
+ if(/duele|dolor|molest/.test(q))
+  return 'La mayoría de tratamientos son muy llevaderos. El láser puede picar un poco según la zona y tu piel; Ana ajusta la intensidad y te lo explica antes de empezar.';
+ if(/sesion|sesión|cuántas|cuantas|cuánto dura|cuanto dura|duración|duracion/.test(q))
+  return 'Depende del tratamiento: el Efecto GLOW dura 45 minutos y hay bonos de 4 sesiones en Dermapen (280 €) y fotorejuvenecimiento. Ana te dice cuántas sesiones necesitas según tu piel, sin venderte de más.';
+ if(/primera vez|nunca|empiezo|empezar/.test(q))
+  return 'Si es tu primera vez, perfecto: Ana te escucha, valora tu piel y te propone solo lo que necesitas. Mucha gente empieza con una higiene facial (50 €) o el Efecto GLOW (55 €). <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/embaraz|lactancia|medicación|medicacion|enfermedad|alergia/.test(q))
+  return 'Eso es importante: díselo a Ana antes de la cita para que valore qué tratamiento es seguro para ti. Escríbele por WhatsApp: <a href="'+WA+'" target="_blank" rel="noopener">hablar con Ana</a>.';
+ if(/hombre|masculin/.test(q))
+  return 'Claro que sí. Hay depilación con cera para pecho (25 €), espalda completa (35 €) o pecho + espalda (50 €), además de faciales. <a href="'+WA+'" target="_blank" rel="noopener">Pedir cita</a>.';
+ if(/pago|pagar|tarjeta de cr[eé]dito|con tarjeta|bizum|efectivo/.test(q)&&!/regalo/.test(q))
+  return 'El pago se hace en el centro. Para confirmarte las formas de pago exactas, Ana te lo dice por WhatsApp al pedir cita.';
+ if(/cancel|anular|cambiar.*cita|mover/.test(q))
+  return 'Para cambiar o anular una cita, avisa a Ana cuanto antes por WhatsApp al 609 87 33 38, así puede ofrecer ese hueco a otra clienta.';
+ if(/bono|oferta|descuento|promo/.test(q))
+  return 'Bonos actuales: Dermapen 4 sesiones por 280 €, y bono de 4 sesiones de fotorejuvenecimiento con un tratamiento GLOW de regalo. Todos los precios incluyen IVA.';
+ if(/natura|bissé|bisse/.test(q))
+  return 'Trabajamos con Natura Bissé y vendemos muchos de sus productos. Entre ellos están los de la sección Productos, y Ana te recomienda el adecuado para tu piel en tu visita.';
+ if(/instagram|facebook|redes/.test(q))
+  return 'Nos encuentras en Instagram y Facebook como @anamarquezesteticautiel.';
+ if(/newsletter|carta|correo|email/.test(q))
+  return 'Puedes apuntarte a La carta de Ana al entrar en la web: consejos para tu piel, novedades y aviso de huecos libres. Sin spam.';
+ if(/facial|glow|limpieza|piel|indiba|dermapen|vitamina|colágeno|colageno|oxígeno|oxigeno|boda/.test(q))
+  return 'Faciales: higiene facial 50 €, higiene + Indiba 65 €, Dermapen 80 € (bono de 4 sesiones 280 €), Efecto GLOW 55 €, Oxígeno 70 €, Vitamina C 75 €, Colágeno 80 € y Pack boda de 4 sesiones 250 €.';
+ if(/láser|laser|fotorejuven/.test(q))
+  return 'Fotorejuvenecimiento facial 80 € la sesión, con bono de 4 sesiones y un GLOW de regalo. Láser: zonas mini a 10 € (línea alba, areolas, mentón, nuca, manos, pies, entrecejo, patillas y cuello) y zonas pequeñas desde 15 €.';
+ if(/ceja|pestaña|pestana|lifting|laminado/.test(q))
+  return 'Diseño de cejas 15 €, depilación de cejas + labio 10 €, laminado de cejas desde 30 €, tinte de pestañas 15 € y lifting de pestañas 39 € (con tinte, 45 €).';
+ if(/cera|depila/.test(q))
+  return 'Depilación con cera desde 10 €: 1/2 piernas 15 €, piernas enteras + ingles 30 €, ingles 15 €, brasileñas 20 €, brazos 15 €, pecho 25 € y espalda completa 35 €.';
+ if(/regalo|regalar|tarjeta/.test(q))
+  return 'Tenemos tarjeta regalo, con su sobre. No se compra en la web: la pides por WhatsApp, Ana te confirma el precio y te la prepara para quien quieras. Está en la sección Regala experiencias.';
+ if(/producto|crema|comprar/.test(q))
+  return 'Vendemos muchos productos de Natura Bissé y de otras líneas. Entre ellos: el set Essential Shock de colágeno, Diamond Luminous para manchas, suero de vitamina C, retinol de noche, aceite de rosa mosqueta, kit Stabilizing para brillos y poros y gel limpiador. Están en la sección Productos; si buscas otro, pregúntale a Ana por WhatsApp.';
+ if(/hola|buenas/.test(q)) return 'Hola. ¿Quieres saber precios, horario, dónde estamos o pedir cita?';
+ return 'Eso mejor te lo confirma Ana directamente para no darte un dato mal: <a href="'+WA+'" target="_blank" rel="noopener">escríbele por WhatsApp</a>.';
+}
+function preguntar(q){decir('yo',q);setTimeout(()=>decir('bot',responder(q)),350);}
+function enviar(e){e.preventDefault();const i=document.getElementById('texto');
+ if(!i.value.trim())return;preguntar(i.value.trim());i.value='';}
+
+/* Newsletter: sale una vez, a los 4 segundos, y no vuelve en 14 días */
+function cerrarNews(){document.getElementById('news-fondo').classList.remove('abierto');
+ try{localStorage.setItem('news-ana',Date.now())}catch(e){}}
+function registrarNews(e){e.preventDefault();
+ document.getElementById('news').innerHTML='<p class="eyebrow">La carta de Ana</p><h2>¡Gracias!</h2><p>Revisa tu correo y confirma el registro para empezar a recibirla.</p><button class="pastilla" onclick="cerrarNews()">Seguir viendo la web</button>';
+ try{localStorage.setItem('news-ana',Date.now())}catch(e){}}
+setTimeout(()=>{let visto=0;try{visto=+localStorage.getItem('news-ana')||0}catch(e){}
+ if(Date.now()-visto>14*24*3600*1000)document.getElementById('news-fondo').classList.add('abierto');},4000);
+document.getElementById('news-fondo').addEventListener('click',e=>{if(e.target.id==='news-fondo')cerrarNews();});
+
+
+/* Tarjeta regalo */
+let nombrePara='';
+function actualizarRegalo(){
+ document.getElementById('tarjeta-para').textContent=nombrePara?('Para '+nombrePara):'Para ti';
+ const msg='Hola Ana, quiero una tarjeta regalo'+(nombrePara?(' para '+nombrePara):'')+'. ¿Me dices el precio y me la preparas?';
+ document.getElementById('pedir-regalo').href='https://wa.me/34609873338?text='+encodeURIComponent(msg);
+}
+function nombreRegalo(v){nombrePara=v.trim();actualizarRegalo();}
+function guardarTarjeta(){
+ const c=document.createElement('canvas');c.width=1200;c.height=700;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1200,700);g.addColorStop(0,'#7C8B72');g.addColorStop(1,'#A8B5A0');
+ x.fillStyle=g;x.fillRect(0,0,1200,700);
+ x.strokeStyle='rgba(255,255,255,.5)';x.beginPath();x.arc(1080,60,210,0,7);x.stroke();
+ x.fillStyle='#fff';x.font='44px Georgia';x.fillText('Ana Márquez · Estética & Bienestar',70,120);
+ x.font='italic 54px Georgia';x.fillText(nombrePara?('Para '+nombrePara):'Para ti',70,330);
+ x.font='64px Georgia';x.fillText('Consultar precio',70,470);
+ x.font='30px Arial';x.fillText('Tarjeta regalo · Utiel · 609 87 33 38',70,600);
+ const a=document.createElement('a');a.download='tarjeta-regalo-ana-marquez.png';a.href=c.toDataURL('image/png');a.click();
+}
+
+
+
+/* Cómo tienes la piel */
+const PIEL_PASOS=[
+ {clave:'tipo',titulo:'¿Cómo es tu piel?',ayuda:'La de cada día, sin maquillaje ni cremas recién puestas.',opciones:[
+  ['Seca','Tirante, fina, pide crema a menudo'],
+  ['Mixta','Brillos en frente, nariz y barbilla'],
+  ['Grasa','Brillos y poros visibles casi todo el día'],
+  ['Sensible','Se enrojece o pica con facilidad']]},
+ {clave:'preocupacion',titulo:'¿Qué te preocupa más?',ayuda:'Elige una. Lo demás lo hablamos en cabina.',opciones:[
+  ['Manchas y tono irregular',''],
+  ['Arrugas y firmeza',''],
+  ['Piel apagada, sin luz',''],
+  ['Poros, brillos o granitos',''],
+  ['Deshidratación y tirantez',''],
+  ['No lo sé, míramela tú','']]},
+ {clave:'tiempo',titulo:'¿Cuánto tiempo te das?',ayuda:'Para ajustar la propuesta a tu vida, no al revés.',opciones:[
+  ['Poco tiempo','Quiero algo claro y sin complicarme'],
+  ['Mi momento','Me gusta cuidarme con calma'],
+  ['Tengo un evento','Quiero verme bien pronto']]}
+];
+const pielSel={tipo:'',preocupacion:'',tiempo:'',delicado:false};
+let pielPaso=0;
+function recomendarPiel(s){
+ if(s.delicado)return{delicado:true,
+  tratamiento:{nombre:'Hablarlo primero con Ana',precio:'',texto:'Estando embarazada, con medicación o con un problema de piel, no te propongo un tratamiento desde la web. Cuéntamelo y valoro contigo qué es seguro para ti.'},
+  productos:[]};
+ const evento=s.tiempo==='Tengo un evento';
+ const sensible=s.tipo==='Sensible';
+ const grasa=(s.tipo==='Grasa'||s.tipo==='Mixta');
+ let t,p;
+ if(evento){t={nombre:'Efecto GLOW · 45 min',precio:'55 €',texto:'El favorito antes de un evento: luminosidad y buena cara en una sesión corta.'};
+  p=[['C+C Vitamin 20% Antiox Solution','Suero de vitamina C para luminosidad y firmeza en casa.']];}
+ else if(s.preocupacion==='Manchas y tono irregular'){t={nombre:sensible?'Vitamina C':'Vitamina C o fotorejuvenecimiento facial',precio:sensible?'75 €':'75 € / 80 €',texto:'Para trabajar el tono y la luz de la piel. Cuál de los dos te conviene lo decide Ana al verte la piel, sin venderte de más.'};
+  p=[['Diamond Luminous Perfecting Serum','Suero corrector de manchas para un tono más uniforme y luminoso.'],['C+C Vitamin 20% Antiox Solution','Vitamina C para luminosidad y firmeza en casa.']];}
+ else if(s.preocupacion==='Arrugas y firmeza'){t={nombre:sensible?'Colágeno':'Colágeno, Dermapen o higiene + Indiba',precio:sensible?'80 €':'80 € / 80 € / 65 €',texto:'Tres caminos según tu piel y tu momento. Ana te dice cuál te conviene tras valorarla en cabina.'};
+  p=[['Set Essential Shock (R)Evolution','El dúo de colágeno: suero Collagen Matrix y crema reafirmante.'],['Essential Shock Intense Retinol Night Renewal','Suero de noche renovador con retinol y bakuchiol.']];}
+ else if(s.preocupacion==='Poros, brillos o granitos'||grasa&&s.preocupacion==='No lo sé, míramela tú'){t={nombre:'Higiene facial',precio:'50 €',texto:'Lo primero es limpiar bien y equilibrar. Si tu piel lo pide, Ana puede sumarle Indiba (65 €) en la misma visita.'};
+  p=[['Stabilizing New Skin Challenge','Kit para control de brillos y poros.'],['Stabilizing Facial Cleansing Gel','Gel limpiador diario para piel mixta o grasa.']];}
+ else if(s.preocupacion==='Deshidratación y tirantez'||s.tipo==='Seca'&&s.preocupacion!=='Piel apagada, sin luz'){t={nombre:'Oxígeno o Colágeno',precio:'70 € / 80 €',texto:'Para devolver confort e hidratación a una piel que tira. Ana elige contigo según cómo la vea ese día.'};
+  p=[['NB Ceutical Rosa Mosqueta Oil','Aceite regenerador para piel que necesita reparación.'],['Set Essential Shock (R)Evolution','El dúo de colágeno para piel seca.']];}
+ else if(s.preocupacion==='Piel apagada, sin luz'){t={nombre:'Efecto GLOW · 45 min u Oxígeno',precio:'55 € / 70 €',texto:'Para devolverle la luz a la piel, en sesión corta o con más calma, como prefieras.'};
+  p=[['C+C Vitamin 20% Antiox Solution','Vitamina C para luminosidad y firmeza en casa.'],['Diamond Luminous Perfecting Serum','Para un tono más uniforme y luminoso.']];}
+ else{t={nombre:'Higiene facial',precio:'50 €',texto:'Empezamos por ahí: te miro la piel, la dejamos limpia y te propongo solo lo que necesites.'};
+  p=grasa?[['Stabilizing Facial Cleansing Gel','Gel limpiador diario para piel mixta o grasa.']]:[['NB Ceutical Rosa Mosqueta Oil','Aceite regenerador para piel que necesita reparación.']];}
+ if(sensible)p=p.filter(x=>!/Retinol/.test(x[0]));
+ if(s.tiempo==='Poco tiempo')p=p.slice(0,1);
+ return{delicado:false,tratamiento:t,productos:p};
+}
+function pintarTestPiel(){
+ const cuerpo=document.getElementById('test-piel-cuerpo');
+ document.querySelectorAll('#como-tienes-la-piel .punto').forEach((d,i)=>d.classList.toggle('activo',i<=Math.min(pielPaso,2)));
+ if(pielPaso>=PIEL_PASOS.length){pintarResultadoPiel();return;}
+ const paso=PIEL_PASOS[pielPaso];
+ let h='<h3>'+paso.titulo+'</h3><p class="ayuda">'+paso.ayuda+'</p><div class="opciones-piel">';
+ paso.opciones.forEach(o=>{h+='<button type="button" class="opcion-piel'+(pielSel[paso.clave]===o[0]?' elegida':'')+'" onclick="elegirPiel(\''+paso.clave+'\',\''+o[0].replace(/'/g,"\\'")+'\')">'+o[0]+(o[1]?'<small>'+o[1]+'</small>':'')+'</button>';});
+ h+='</div>';
+ if(pielPaso===0)h+='<label class="aviso-piel"><input type="checkbox" id="piel-delicado" '+(pielSel.delicado?'checked':'')+' onchange="pielSel.delicado=this.checked"> Estoy embarazada, tomo medicación o tengo un problema de piel. En ese caso no te recomiendo nada desde aquí: lo hablamos con Ana.</label>';
+ h+='<div class="acciones-test">'+(pielPaso>0?'<button type="button" class="atras" onclick="pielPaso--;pintarTestPiel()">← Atrás</button>':'<span></span>')
+   +'<button type="button" class="siguiente" '+(pielSel[paso.clave]?'':'disabled')+' onclick="pielPaso++;pintarTestPiel()">'+(pielPaso===PIEL_PASOS.length-1?'Ver mi propuesta':'Seguir')+'</button></div>';
+ cuerpo.innerHTML=h;
+}
+function elegirPiel(clave,valor){pielSel[clave]=valor;pintarTestPiel();}
+function pintarResultadoPiel(){
+ const r=recomendarPiel(pielSel);
+ const msg='Hola Ana, he hecho el test de la web. Mi piel es '+pielSel.tipo.toLowerCase()+', me preocupa: '+pielSel.preocupacion.toLowerCase()+', y mi tiempo: '+pielSel.tiempo.toLowerCase()+'.'
+  +(pielSel.delicado?' Estoy embarazada / tomo medicación / tengo un problema de piel, ¿lo hablamos antes de pedir cita?'
+    :' Me ha salido: '+r.tratamiento.nombre+(r.productos.length?(' y en casa: '+r.productos.map(x=>x[0]).join(' y ')):'')+'. ¿Me confirmas si me conviene y me das cita?');
+ let h='<div class="resultado-piel"><p class="para-ti">Para tu piel, Ana miraría…</p><h3>'+r.tratamiento.nombre+'</h3>'
+  +'<p>Piel '+pielSel.tipo.toLowerCase()+' · '+pielSel.preocupacion+' · '+pielSel.tiempo+'</p>'
+  +'<div class="reco-piel"><article><p class="etiqueta">En cabina</p><h4>'+r.tratamiento.nombre+'</h4><p>'+r.tratamiento.texto+'</p>'
+  +(r.tratamiento.precio?'<p class="precio-reco">'+r.tratamiento.precio+'</p>':'')+'</article>';
+ if(r.productos.length){h+='<article><p class="etiqueta">En casa · Natura Bissé</p><ul>'
+   +r.productos.map(x=>'<li>'+x[0]+'<span>'+x[1]+' Consultar precio.</span></li>').join('')+'</ul></article>';}
+ h+='</div><a class="pastilla" target="_blank" rel="noopener" href="https://wa.me/34609873338?text='+encodeURIComponent(msg)+'">Contárselo a Ana por WhatsApp</a>'
+  +'<p class="nota">Es una primera orientación, no un diagnóstico. Ana valora tu piel en persona antes de cualquier tratamiento y te propone solo lo que necesites.</p>'
+  +'<div class="acciones-test" style="justify-content:center"><button type="button" class="atras" onclick="pielPaso=0;pintarTestPiel()">← Hacerlo otra vez</button></div></div>';
+ document.getElementById('test-piel-cuerpo').innerHTML=h;
+}
+pintarTestPiel();
+
+/* Navegación por secciones dentro de la landing */
+function mostrarVista(){
+ const v=(location.hash||'#inicio').slice(1);
+ const validas=['inicio','piel','faciales','corporales','productos','regala','cita','legal'];
+ const vista=validas.includes(v)?v:'inicio';
+ document.querySelectorAll('[data-vista]').forEach(el=>{
+   const on=el.dataset.vista.split(' ').includes(vista);
+   el.classList.toggle('vista-activa',on);
+   if(on)el.classList.add('visible');
+ });
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('activo',a.getAttribute('href')==='#'+vista));
+ const t=document.getElementById('titulo-servicios');
+ if(t)t.textContent=vista==='faciales'?'Faciales y mirada':vista==='corporales'?'Corporales':'Tratamientos y precios';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',mostrarVista);
+mostrarVista();
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.revela').forEach(el=>obs.observe(el));
+
+/* Cookies: el mapa de Google solo carga con consentimiento */
+function cargarMapa(){
+ document.querySelectorAll('iframe.mapa[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src');});
+ const e=document.getElementById('mapa-espera'); if(e)e.remove();
+}
+function elegirCookies(ok){
+ try{localStorage.setItem('cookies-ana', ok?'si':'no');}catch(e){}
+ document.getElementById('cookies').style.display='none';
+ if(ok)cargarMapa();
+}
+(function(){
+ let c=null; try{c=localStorage.getItem('cookies-ana');}catch(e){}
+ if(c==='si')cargarMapa();
+ else if(c!=='no')document.getElementById('cookies').style.display='block';
+})();
+</script>
+</body></html>
